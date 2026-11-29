@@ -1,4 +1,4 @@
-const CACHE = 'punnerrus-v4';
+const CACHE = 'punnerrus-v5';
 
 const FILES = [
   './',

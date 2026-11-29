@@ -1,4 +1,4 @@
-# Punnerruslaski 💪
+# Punnerruslaskin 💪
 
 PWA-sovellus päivittäisten punnerrusten seurantaan. Käyttöliittymä on suomeksi.
 

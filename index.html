@@ -7,7 +7,8 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Punnerrus">
 <link rel="manifest" href="manifest.json">
-<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" href="icons/icon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png">
 <title>Punnerruslaski</title>
 <style>
   @import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Fraunces:ital,wght@0,300;0,700;1,300&display=swap');
@@ -28,7 +29,7 @@
   * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
 
   body {
-    font-family: 'DM Mono', monospace;
+    font-family: 'DM Mono', ui-monospace, monospace;
     background: var(--bg);
     color: var(--text);
     min-height: 100dvh;
@@ -46,7 +47,7 @@
   }
 
   .title {
-    font-family: 'Fraunces', serif;
+    font-family: 'Fraunces', Georgia, serif;
     font-size: 28px;
     font-weight: 700;
     letter-spacing: -0.5px;
@@ -159,7 +160,7 @@
   }
 
   .hero-num {
-    font-family: 'Fraunces', serif;
+    font-family: 'Fraunces', Georgia, serif;
     font-size: 56px;
     font-weight: 700;
     color: var(--accent);
@@ -327,7 +328,7 @@
   input[type="number"] {
     font-size: 24px;
     text-align: center;
-    font-family: 'Fraunces', serif;
+    font-family: 'Fraunces', Georgia, serif;
     font-weight: 700;
     color: var(--accent);
     letter-spacing: -1px;
@@ -367,7 +368,7 @@
   }
 
   .history-title {
-    font-family: 'Fraunces', serif;
+    font-family: 'Fraunces', Georgia, serif;
     font-size: 22px;
     font-weight: 300;
     font-style: italic;
@@ -422,7 +423,7 @@
   }
 
   .history-count {
-    font-family: 'Fraunces', serif;
+    font-family: 'Fraunces', Georgia, serif;
     font-size: 22px;
     font-weight: 700;
     color: var(--accent);
@@ -474,7 +475,7 @@
   }
 
   .modal-title {
-    font-family: 'Fraunces', serif;
+    font-family: 'Fraunces', Georgia, serif;
     font-size: 20px;
     font-weight: 700;
     margin-bottom: 6px;
@@ -493,7 +494,7 @@
     border: 1px solid var(--border);
     border-radius: 12px;
     color: var(--accent);
-    font-family: 'Fraunces', serif;
+    font-family: 'Fraunces', Georgia, serif;
     font-size: 36px;
     font-weight: 700;
     text-align: center;
@@ -584,9 +585,143 @@
   .nav-icon { font-size: 20px; }
 
   .scrollable {
-    max-height: calc(100dvh - 130px);
+    max-height: calc(100dvh - 160px);
     overflow-y: auto;
-    padding-bottom: 80px;
+    padding-bottom: 16px;
+  }
+
+  /* BACKUP */
+  .backup-banner {
+    margin: 0 20px 4px;
+    padding: 12px 14px;
+    background: var(--surface);
+    border: 1px solid var(--accent);
+    border-radius: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .backup-banner[hidden] { display: none; }
+
+  .backup-banner p {
+    font-size: 12px;
+    color: var(--text2);
+    line-height: 1.5;
+  }
+
+  .backup-banner-actions { display: flex; gap: 8px; }
+
+  .banner-go, .banner-later {
+    flex: 1;
+    padding: 10px 8px;
+    border-radius: 8px;
+    font-family: 'DM Mono', ui-monospace, monospace;
+    font-size: 11px;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    cursor: pointer;
+  }
+
+  .banner-go {
+    background: var(--accent);
+    border: none;
+    color: #0d0f0e;
+    font-weight: 500;
+  }
+
+  .banner-later {
+    background: none;
+    border: 1px solid var(--border);
+    color: var(--text2);
+  }
+
+  .backup-section { padding: 16px 20px 24px; }
+
+  .backup-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 16px;
+    margin-bottom: 12px;
+  }
+
+  .backup-card h2 {
+    font-family: 'Fraunces', Georgia, serif;
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+
+  .backup-card p, .backup-steps {
+    font-size: 12px;
+    color: var(--text2);
+    line-height: 1.55;
+  }
+
+  .backup-steps { margin: 8px 0 0 18px; }
+  .backup-steps li { margin-bottom: 6px; }
+  .backup-steps strong { color: var(--text); font-weight: 500; }
+
+  .backup-path {
+    color: var(--accent);
+    font-size: 12px;
+    margin-top: 8px;
+  }
+
+  .backup-status {
+    font-size: 12px;
+    color: var(--text);
+    margin-bottom: 8px;
+  }
+
+  .backup-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 14px;
+  }
+
+  .secondary-btn {
+    width: 100%;
+    padding: 14px;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    color: var(--text);
+    font-family: 'DM Mono', ui-monospace, monospace;
+    font-size: 12px;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    cursor: pointer;
+  }
+
+  .secondary-btn:active, .banner-go:active, .banner-later:active { opacity: 0.85; }
+
+  .backup-message {
+    font-size: 12px;
+    line-height: 1.5;
+    margin-top: 10px;
+    min-height: 16px;
+    scroll-margin-top: 24px;
+    scroll-margin-bottom: 110px;
+  }
+
+  .file-label {
+    position: relative;
+    display: block;
+    text-align: center;
+    overflow: hidden;
+  }
+
+  .file-label input {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    cursor: pointer;
+    font-size: 16px;
   }
 </style>
 </head>
@@ -602,6 +737,13 @@
   </div>
 
   <div class="scrollable">
+    <div id="backup-banner" class="backup-banner" hidden>
+      <p id="backup-banner-text"></p>
+      <div class="backup-banner-actions">
+        <button type="button" class="banner-go" onclick="showPage('backup')">Varmuuskopio</button>
+        <button type="button" class="banner-later" onclick="dismissBackupReminder()">Myöhemmin</button>
+      </div>
+    </div>
     <div class="stats-section">
       <div class="period-selector">
         <button class="period-btn active" onclick="setPeriod('week')">Viikko</button>
@@ -637,9 +779,49 @@
           <input type="number" id="entry-count" min="1" max="9999" placeholder="0" />
         </div>
       </div>
-      <button class="save-btn" onclick="saveEntry()">Tallenna</button>
       <div class="save-feedback" id="save-feedback"></div>
+      <button class="save-btn" onclick="saveEntry()">Tallenna</button>
     </div>
+  </div>
+</div>
+
+<!-- PAGE: BACKUP -->
+<div id="page-backup" class="page">
+  <div class="history-header">
+    <div class="history-title"><strong>Varmuuskopio</strong></div>
+  </div>
+  <div class="scrollable">
+  <div class="backup-section">
+    <div class="backup-card">
+      <div class="backup-status" id="backup-status">Viimeisin varmuuskopio: ei vielä tehty</div>
+      <p>Merkinnät ovat vain tässä puhelimessa, kunnes viet ne tiedostoon. Tallenna sama tiedosto aina Dropboxiin, niin terveysbotti näkee historian.</p>
+      <div class="backup-path">Dropbox / Terveys / punnerrukset.csv</div>
+    </div>
+    <div class="backup-card">
+      <h2>Vie tiedosto</h2>
+      <ol class="backup-steps">
+        <li>Paina <strong>Jaa varmuuskopio</strong>.</li>
+        <li>Valitse <strong>Tallenna tiedostoihin</strong>.</li>
+        <li>Avaa Dropbox ja kansio <strong>Terveys</strong> (luo kansio, jos sitä ei ole).</li>
+        <li>Nimeksi <strong>punnerrukset.csv</strong> ja korvaa vanha tiedosto.</li>
+      </ol>
+      <div class="backup-actions">
+        <button type="button" class="save-btn" id="share-backup-btn" onclick="shareBackup()">Jaa varmuuskopio</button>
+        <button type="button" class="secondary-btn" id="download-backup-btn" onclick="downloadBackup()">Lataa punnerrukset.csv</button>
+      </div>
+    </div>
+    <div class="backup-card">
+      <h2>Tuo tiedosto</h2>
+      <p>Yhdistää rivit puhelimen merkintöihin. Samaa päivää ei tule kahdesti: jos määrät eroavat, suurempi jää voimaan. Puhelimen muita päiviä ei poisteta.</p>
+      <div class="backup-actions">
+        <label class="secondary-btn file-label" id="import-backup-btn">
+          Tuo tiedosto
+          <input id="import-file" type="file" accept=".csv,text/csv,text/plain,text/comma-separated-values" onchange="onImportFile(this)">
+        </label>
+      </div>
+      <div class="backup-message" id="backup-message"></div>
+    </div>
+  </div>
   </div>
 </div>
 
@@ -672,15 +854,35 @@
   <button class="nav-btn" id="nav-history" onclick="showPage('history')">
     <span class="nav-icon">📋</span>Historia
   </button>
+  <button class="nav-btn" id="nav-backup" onclick="showPage('backup')">
+    <span class="nav-icon">💾</span>Varmuus
+  </button>
 </div>
 
 <script>
   // ─── DATA ───────────────────────────────────────────────────────────
   const STORAGE_KEY = 'punnerrus_data';
+  const BACKUP_KEY = 'punnerrus_last_backup';
+  const REMINDER_DISMISS_KEY = 'punnerrus_backup_dismissed';
+  const BACKUP_INTERVAL_MS = 7 * 24 * 60 * 60 * 1000;
+  const CSV_NAME = 'punnerrukset.csv';
 
   function loadData() {
-    try { return JSON.parse(localStorage.getItem(STORAGE_KEY)) || {}; }
+    let raw;
+    try { raw = JSON.parse(localStorage.getItem(STORAGE_KEY)); }
     catch { return {}; }
+    if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return {};
+
+    const cleaned = {};
+    let changed = false;
+    Object.keys(raw).forEach(key => {
+      const count = coerceCount(raw[key]);
+      if (!isIsoDate(key) || count == null) { changed = true; return; }
+      cleaned[key] = count;
+      if (raw[key] !== count) changed = true;
+    });
+    if (changed) saveData(cleaned);
+    return cleaned;
   }
 
   function saveData(data) {
@@ -872,6 +1074,7 @@
     document.getElementById('entry-count').value = '';
     showFeedback(`Tallennettu: ${countVal} kpl ✓`);
     renderStats();
+    updateBackupReminder();
   }
 
   function showFeedback(msg, err = false) {
@@ -879,7 +1082,8 @@
     el.textContent = msg;
     el.style.color = err ? 'var(--danger)' : 'var(--accent)';
     el.style.opacity = '1';
-    setTimeout(() => { el.style.opacity = '0'; }, 2000);
+    el.scrollIntoView({ block: 'nearest' });
+    setTimeout(() => { el.style.opacity = '0'; }, 2500);
   }
 
   // ─── HISTORY ──────────────────────────────────────────────────────────
@@ -938,6 +1142,7 @@
     saveData(data);
     renderHistory();
     renderStats();
+    updateBackupReminder();
   }
 
   // ─── MODAL ────────────────────────────────────────────────────────────
@@ -963,6 +1168,7 @@
     closeModal();
     renderHistory();
     renderStats();
+    updateBackupReminder();
   }
 
   // ─── NAVIGATION ───────────────────────────────────────────────────────
@@ -972,12 +1178,271 @@
     document.getElementById(`page-${page}`).classList.add('active');
     document.getElementById(`nav-${page}`).classList.add('active');
     if (page === 'history') renderHistory();
+    if (page === 'backup') renderBackupStatus();
+  }
+
+  // ─── BACKUP ───────────────────────────────────────────────────────────
+  function isIsoDate(value) {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
+    const [year, month, day] = value.split('-').map(Number);
+    if (year < 1970 || year > 2100) return false;
+    const date = new Date(Date.UTC(year, month - 1, day));
+    return date.getUTCFullYear() === year && date.getUTCMonth() === month - 1 && date.getUTCDate() === day;
+  }
+
+  function isCount(value) {
+    return Number.isInteger(value) && value >= 1 && value <= 9999;
+  }
+
+  function coerceCount(value) {
+    let count = value;
+    if (typeof count === 'number' && Number.isFinite(count)) count = Math.round(count);
+    else if (typeof count === 'string' && /^\d+$/.test(count.trim())) count = parseInt(count.trim(), 10);
+    else return null;
+    return isCount(count) ? count : null;
+  }
+
+  function entriesToCsv(entries) {
+    const lines = ['paiva,punnerrukset'];
+    Object.keys(entries).sort().forEach(date => {
+      const count = entries[date];
+      if (!isIsoDate(date) || !isCount(count)) return;
+      lines.push(`${date},${count}`);
+    });
+    return lines.join('\n') + '\n';
+  }
+
+  function detectDelim(line) {
+    let commas = 0;
+    let semis = 0;
+    let quoted = false;
+    for (let i = 0; i < line.length; i++) {
+      const ch = line[i];
+      if (ch === '"') {
+        if (quoted && line[i + 1] === '"') { i++; continue; }
+        quoted = !quoted;
+      } else if (!quoted && ch === ',') commas++;
+      else if (!quoted && ch === ';') semis++;
+    }
+    return semis > commas ? ';' : ',';
+  }
+
+  function splitCsvLine(line, delim) {
+    const cells = [];
+    let current = '';
+    let quoted = false;
+    for (let i = 0; i < line.length; i++) {
+      const ch = line[i];
+      if (quoted) {
+        if (ch === '"') {
+          if (line[i + 1] === '"') { current += '"'; i++; }
+          else quoted = false;
+        } else current += ch;
+      } else if (ch === '"') quoted = true;
+      else if (ch === delim) { cells.push(current); current = ''; }
+      else current += ch;
+    }
+    cells.push(current);
+    return cells;
+  }
+
+  function normalizeDate(raw) {
+    if (raw == null) return null;
+    const value = String(raw).trim();
+    if (isIsoDate(value)) return value;
+    const finnish = value.match(/^(\d{1,2})\.(\d{1,2})\.(\d{4})$/);
+    if (!finnish) return null;
+    const iso = `${finnish[3]}-${finnish[2].padStart(2, '0')}-${finnish[1].padStart(2, '0')}`;
+    return isIsoDate(iso) ? iso : null;
+  }
+
+  function normalizeCount(raw) {
+    if (raw == null) return null;
+    const value = String(raw).trim().replace(/\s/g, '');
+    if (!/^\d+$/.test(value)) return null;
+    return coerceCount(value);
+  }
+
+  function parseCsv(text) {
+    const source = String(text).replace(/^\uFEFF/, '').replace(/\r\n/g, '\n').replace(/\r/g, '\n');
+    const lines = source.split('\n').map(line => line.trim()).filter(line => line !== '' && !line.startsWith('#'));
+    if (lines.length === 0) return { error: 'Tyhjä tiedosto.', entries: {}, skipped: 0, duplicateRows: 0 };
+
+    const delim = detectDelim(lines[0]);
+    const header = splitCsvLine(lines[0], delim).map(cell => cell.trim().toLowerCase());
+    const dateIdx = header.findIndex(name => ['paiva', 'päivä', 'pvm', 'date', 'day'].includes(name));
+    const countIdx = header.findIndex(name => ['punnerrukset', 'punnerrus', 'maara', 'määrä', 'count', 'pushups', 'push-ups', 'reps'].includes(name));
+    if (dateIdx < 0 || countIdx < 0) {
+      return {
+        error: 'Otsikkoriviä ei tunnistettu. Tarvitaan sarakkeet paiva ja punnerrukset.',
+        entries: {},
+        skipped: 0,
+        duplicateRows: 0
+      };
+    }
+
+    const entries = {};
+    let skipped = 0;
+    let duplicateRows = 0;
+    for (let i = 1; i < lines.length; i++) {
+      const cells = splitCsvLine(lines[i], delim);
+      const date = normalizeDate(cells[dateIdx]);
+      const count = normalizeCount(cells[countIdx]);
+      if (!date || count == null) { skipped++; continue; }
+      if (date in entries) {
+        duplicateRows++;
+        entries[date] = Math.max(entries[date], count);
+      } else entries[date] = count;
+    }
+    return { entries, skipped, duplicateRows };
+  }
+
+  function mergeData(current, incoming) {
+    const next = { ...current };
+    let added = 0, raised = 0, keptLocal = 0, same = 0;
+    Object.keys(incoming).forEach(date => {
+      const count = incoming[date];
+      if (!(date in next)) { next[date] = count; added++; }
+      else if (next[date] === count) same++;
+      else if (count > next[date]) { next[date] = count; raised++; }
+      else keptLocal++;
+    });
+    return { next, added, raised, keptLocal, same };
+  }
+
+  function backupIsStale() {
+    if (Object.keys(data).length === 0) return false;
+    const stamp = localStorage.getItem(BACKUP_KEY);
+    if (!stamp) return true;
+    const time = Date.parse(stamp);
+    if (Number.isNaN(time)) return true;
+    return Date.now() - time > BACKUP_INTERVAL_MS;
+  }
+
+  function updateBackupReminder() {
+    const banner = document.getElementById('backup-banner');
+    const dismissed = sessionStorage.getItem(REMINDER_DISMISS_KEY) === '1';
+    const show = backupIsStale() && !dismissed;
+    banner.hidden = !show;
+    if (!show) return;
+    const stamp = localStorage.getItem(BACKUP_KEY);
+    document.getElementById('backup-banner-text').textContent = stamp
+      ? 'Viimeisin varmuuskopio on yli viikon vanha. Vie historia tiedostoon, niin se säilyy myös jos puhelimen tiedot tyhjennetään.'
+      : 'Historia on vain tässä puhelimessa. Tee varmuuskopio tiedostoon, niin se ei katoa.';
+  }
+
+  function dismissBackupReminder() {
+    sessionStorage.setItem(REMINDER_DISMISS_KEY, '1');
+    updateBackupReminder();
+  }
+
+  function renderBackupStatus() {
+    const stamp = localStorage.getItem(BACKUP_KEY);
+    const when = stamp ? new Date(stamp) : null;
+    document.getElementById('backup-status').textContent = (!when || Number.isNaN(when.getTime()))
+      ? 'Viimeisin varmuuskopio: ei vielä tehty'
+      : `Viimeisin varmuuskopio: ${when.getDate()}.${when.getMonth() + 1}.${when.getFullYear()}`;
+  }
+
+  function markBackupDone() {
+    localStorage.setItem(BACKUP_KEY, new Date().toISOString());
+    sessionStorage.removeItem(REMINDER_DISMISS_KEY);
+    updateBackupReminder();
+    renderBackupStatus();
+  }
+
+  function showBackupMessage(message, isError = false) {
+    const el = document.getElementById('backup-message');
+    el.textContent = message;
+    el.style.color = isError ? 'var(--danger)' : 'var(--accent)';
+    el.scrollIntoView({ block: 'center' });
+  }
+
+  function shareableFile(csv) {
+    if (!navigator.canShare) return null;
+    for (const type of ['text/csv', 'text/plain']) {
+      const file = new File([csv], CSV_NAME, { type });
+      try {
+        if (navigator.canShare({ files: [file] })) return file;
+      } catch { /* this browser rejects the probe */ }
+    }
+    return null;
+  }
+
+  async function shareBackup() {
+    const csv = entriesToCsv(data);
+    const file = shareableFile(csv);
+    if (!file) { downloadBackup(csv); return; }
+    try {
+      await navigator.share({ files: [file] });
+    } catch (err) {
+      if (err && err.name === 'AbortError') return;
+      showBackupMessage('Jako ei onnistunut. Käytä painiketta Lataa punnerrukset.csv.', true);
+      return;
+    }
+    markBackupDone();
+    showBackupMessage('Jaettu. Tallenna tiedosto Dropboxiin: kansio Terveys, nimi punnerrukset.csv, korvaa vanha.');
+  }
+
+  function downloadBackup(csv) {
+    const body = typeof csv === 'string' ? csv : entriesToCsv(data);
+    const blob = new Blob([body], { type: 'text/csv;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = CSV_NAME;
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 2500);
+    markBackupDone();
+    showBackupMessage('Tiedosto punnerrukset.csv on ladattu. Siirrä se Dropbox-kansioon Terveys ja korvaa vanha tiedosto.');
+  }
+
+  async function onImportFile(input) {
+    const file = input.files && input.files[0];
+    input.value = '';
+    if (!file) return;
+    let text;
+    try { text = await file.text(); }
+    catch {
+      showBackupMessage('Tiedoston lukeminen epäonnistui.', true);
+      return;
+    }
+    const parsed = parseCsv(text);
+    if (parsed.error) { showBackupMessage(parsed.error, true); return; }
+    if (Object.keys(parsed.entries).length === 0) {
+      showBackupMessage('Tiedostosta ei löytynyt kelvollisia rivejä. Puhelimen merkinnät säilyivät.', true);
+      return;
+    }
+    const merged = mergeData(data, parsed.entries);
+    data = merged.next;
+    saveData(data);
+    renderStats();
+    if (document.getElementById('page-history').classList.contains('active')) renderHistory();
+    const bits = [];
+    if (merged.added) bits.push(`Uusia päiviä: ${merged.added}`);
+    if (merged.raised) bits.push(`päivitetty suuremmaksi: ${merged.raised}`);
+    if (merged.same) bits.push(`ennallaan: ${merged.same}`);
+    if (merged.keptLocal) bits.push(`puhelimen suurempi määrä säilyi: ${merged.keptLocal}`);
+    if (parsed.duplicateRows) bits.push(`tiedoston päällekkäiset päivät yhdistettiin: ${parsed.duplicateRows}`);
+    if (parsed.skipped) bits.push(`ohitettiin rivejä: ${parsed.skipped}`);
+    if (bits.length === 0) bits.push('Ei muutoksia');
+    showBackupMessage(bits.join(', ') + '.');
+    updateBackupReminder();
   }
 
   // ─── SERVICE WORKER ───────────────────────────────────────────────────
   if ('serviceWorker' in navigator) {
+    const hadController = !!navigator.serviceWorker.controller;
+    let refreshing = false;
+    navigator.serviceWorker.addEventListener('controllerchange', () => {
+      if (!hadController || refreshing) return;
+      refreshing = true;
+      window.location.reload();
+    });
     window.addEventListener('load', () => {
-      navigator.serviceWorker.register('./service-worker.js');
+      navigator.serviceWorker.register('./service-worker.js', { updateViaCache: 'none' });
     });
   }
 
@@ -987,6 +1452,8 @@
     if (e.target === this) closeModal();
   });
   renderStats();
+  renderBackupStatus();
+  updateBackupReminder();
 </script>
 </body>
 </html>

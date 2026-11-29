@@ -11,27 +11,30 @@
 <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png">
 <title>Punnerruslaski</title>
 <style>
-  @import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Fraunces:ital,wght@0,300;0,700;1,300&display=swap');
-
   :root {
-    --bg: #0d0f0e;
-    --surface: #161a18;
-    --surface2: #1e2421;
-    --border: #2a3330;
-    --accent: #4ade80;
-    --accent2: #86efac;
-    --muted: #4a5c52;
-    --text: #e8f0eb;
-    --text2: #8fa898;
-    --danger: #f87171;
+    --bg: #0b0d0c;
+    --surface: #151816;
+    --surface2: #1d221f;
+    --border: rgba(255,255,255,0.08);
+    --accent: #3ee08f;
+    --accent2: #8ef0bc;
+    --goal: #e7c27a;
+    --muted: #8d998f;
+    --text: #f3f6f4;
+    --text2: #b7c3bb;
+    --danger: #ff8d86;
+    --shadow: 0 10px 30px rgba(0,0,0,0.28);
   }
 
   * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
 
   body {
-    font-family: 'DM Mono', ui-monospace, monospace;
-    background: var(--bg);
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", sans-serif;
+    background:
+      radial-gradient(120% 50% at 50% -10%, rgba(62,224,143,0.14), transparent 55%),
+      var(--bg);
     color: var(--text);
+    color-scheme: dark;
     min-height: 100dvh;
     max-width: 480px;
     margin: 0 auto;
@@ -102,32 +105,36 @@
 
   /* STATS PAGE */
   .stats-section {
-    padding: 20px;
+    padding: 12px 16px 8px;
   }
 
   .period-selector {
     display: flex;
-    gap: 6px;
-    margin-bottom: 20px;
+    gap: 0;
+    margin-bottom: 16px;
+    padding: 3px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
   }
 
   .period-btn {
     flex: 1;
-    padding: 10px 6px;
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 10px;
+    padding: 9px 6px;
+    background: transparent;
+    border: none;
+    border-radius: 11px;
     color: var(--text2);
-    font-family: 'DM Mono', monospace;
-    font-size: 12px;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
     cursor: pointer;
-    transition: all 0.2s;
   }
 
   .period-btn.active {
     background: var(--surface2);
-    border-color: var(--accent);
-    color: var(--accent);
+    color: var(--text);
+    box-shadow: inset 0 0 0 1px rgba(255,255,255,0.06);
   }
 
   /* BIG NUMBER */
@@ -135,8 +142,8 @@
     background: var(--surface);
     border: 1px solid var(--border);
     border-radius: 16px;
-    padding: 24px;
-    margin-bottom: 16px;
+    padding: 16px 18px;
+    margin-bottom: 12px;
     position: relative;
     overflow: hidden;
   }
@@ -179,8 +186,8 @@
     background: var(--surface);
     border: 1px solid var(--border);
     border-radius: 16px;
-    padding: 20px;
-    margin-bottom: 16px;
+    padding: 14px 14px 12px;
+    margin-bottom: 12px;
   }
 
   .chart-title {
@@ -218,58 +225,94 @@
     font-weight: 500;
   }
 
-  .bar-chart {
-    display: flex;
-    align-items: flex-end;
-    gap: 4px;
-    height: 120px;
-  }
-
-  .bar-wrap {
-    flex: 1;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 4px;
-    height: 100%;
-    justify-content: flex-end;
-    cursor: pointer;
-  }
-
-  .bar {
+  .line-chart {
     width: 100%;
-    background: var(--border);
-    border-radius: 4px 4px 0 0;
-    transition: all 0.3s ease;
-    min-height: 2px;
-    position: relative;
+    height: 168px;
   }
 
-  .bar.has-data {
-    background: linear-gradient(180deg, var(--accent), #22c55e);
+  .line-chart svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+    overflow: visible;
   }
 
-  .bar.today {
-    background: linear-gradient(180deg, #86efac, var(--accent));
-    box-shadow: 0 0 12px rgba(74,222,128,0.3);
+  .chart-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 14px;
+    margin-top: 8px;
+    min-height: 16px;
   }
 
-  .bar-label {
-    font-size: 9px;
-    color: var(--muted);
-    text-align: center;
-    white-space: nowrap;
-  }
-
-  .bar-val {
-    font-size: 9px;
+  .chart-legend span {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 11px;
     color: var(--text2);
-    position: absolute;
-    top: -14px;
-    left: 50%;
-    transform: translateX(-50%);
-    white-space: nowrap;
   }
+
+  .chart-legend i {
+    width: 16px;
+    height: 0;
+    border-top: 2px solid var(--accent);
+    display: inline-block;
+  }
+
+  .chart-legend .prev i { border-top-color: rgba(243,246,244,0.38); }
+  .chart-legend .goal i { border-top: 2px dashed var(--goal); }
+
+  .goal-control {
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px solid var(--border);
+  }
+
+  .goal-head, .goal-inputs {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  .goal-head label {
+    font-size: 13px;
+    color: var(--text);
+    font-weight: 600;
+  }
+
+  .goal-unit, .goal-hint {
+    font-size: 11px;
+    color: var(--muted);
+    line-height: 1.4;
+  }
+
+  .goal-hint { margin-top: 8px; }
+
+  .goal-inputs { margin-top: 8px; }
+
+  .goal-inputs input[type="range"] {
+    flex: 1;
+    accent-color: var(--goal);
+    height: 28px;
+  }
+
+  #goal-input {
+    width: 72px;
+    padding: 8px 6px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    color: var(--text);
+    font: inherit;
+    font-size: 16px;
+    font-variant-numeric: tabular-nums;
+    text-align: center;
+    outline: none;
+  }
+
+  #goal-input:focus { border-color: var(--goal); }
 
   /* INPUT SECTION */
   .input-section {
@@ -325,13 +368,13 @@
     border-color: var(--accent);
   }
 
-  input[type="number"] {
-    font-size: 24px;
+  .input-group input[type="number"] {
+    font-size: 28px;
     text-align: center;
-    font-family: 'Fraunces', Georgia, serif;
     font-weight: 700;
     color: var(--accent);
-    letter-spacing: -1px;
+    letter-spacing: -0.5px;
+    font-variant-numeric: tabular-nums;
   }
 
   .save-btn {
@@ -582,7 +625,7 @@
   }
 
   .nav-btn.active { color: var(--accent); }
-  .nav-icon { font-size: 20px; }
+  .nav-icon { width: 22px; height: 22px; display: block; }
 
   .scrollable {
     max-height: calc(100dvh - 160px);
@@ -723,6 +766,38 @@
     cursor: pointer;
     font-size: 16px;
   }
+
+  button, input, .history-title, .modal-title, .hero-num, .history-count, .backup-card h2, .title {
+    font-family: inherit;
+  }
+
+  .title, .hero-num, .history-count, .modal-input, .modal-title, .backup-card h2, .history-title {
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", sans-serif;
+    font-style: normal;
+  }
+
+  .save-btn, .secondary-btn, .banner-go, .banner-later, .modal-cancel, .modal-save,
+  .subtitle, .input-label, .input-group label, .hero-label, .month-header, .nav-btn {
+    text-transform: none;
+    letter-spacing: 0;
+  }
+
+  .hero-stat, .chart-container, .backup-card, .history-item {
+    box-shadow: var(--shadow);
+  }
+
+  .hero-num { font-variant-numeric: tabular-nums; font-weight: 700; }
+  .subtitle { letter-spacing: 0.04em; }
+  .header, .history-header { padding-top: calc(18px + env(safe-area-inset-top)); }
+  .bottom-nav { padding-bottom: env(safe-area-inset-bottom); }
+  .scrollable {
+    max-height: calc(100dvh - 156px - env(safe-area-inset-top) - env(safe-area-inset-bottom));
+    padding-bottom: 28px;
+  }
+  .backup-banner {
+    background: rgba(62,224,143,0.08);
+    border-color: rgba(62,224,143,0.4);
+  }
 </style>
 </head>
 <body>
@@ -763,7 +838,19 @@
           <div class="chart-period-label" id="chart-period-label">–</div>
           <button class="chart-nav-btn" onclick="chartNav(1)">›</button>
         </div>
-        <div class="bar-chart" id="bar-chart"></div>
+        <div class="line-chart" id="line-chart"></div>
+        <div class="chart-legend" id="chart-legend"></div>
+        <div class="goal-control">
+          <div class="goal-head">
+            <label for="goal-input">Päivätavoite</label>
+            <span class="goal-unit">kpl / päivä</span>
+          </div>
+          <div class="goal-inputs">
+            <input type="range" id="goal-range" min="0" max="300" step="1" value="0" aria-label="Päivätavoitteen jyrkkyys" oninput="onGoalInput('range')">
+            <input type="number" id="goal-input" min="0" max="300" inputmode="numeric" value="0" aria-label="Päivätavoite" oninput="onGoalInput('number')">
+          </div>
+          <p class="goal-hint" id="goal-hint">Katkoviiva näyttää tavoitetahdin. Nolla piilottaa sen.</p>
+        </div>
       </div>
     </div>
 
@@ -849,13 +936,16 @@
 <!-- BOTTOM NAV -->
 <div class="bottom-nav">
   <button class="nav-btn active" id="nav-stats" onclick="showPage('stats')">
-    <span class="nav-icon">📊</span>Tilastot
+    <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 16.5l4.2-4.2 2.8 2.8 6.2-7.2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    Tilastot
   </button>
   <button class="nav-btn" id="nav-history" onclick="showPage('history')">
-    <span class="nav-icon">📋</span>Historia
+    <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 7h11M8 12h11M8 17h11M5 7h.01M5 12h.01M5 17h.01" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+    Historia
   </button>
   <button class="nav-btn" id="nav-backup" onclick="showPage('backup')">
-    <span class="nav-icon">💾</span>Varmuus
+    <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v10m0 0l-3.5-3.5M12 14l3.5-3.5M5 18h14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    Varmuus
   </button>
 </div>
 
@@ -866,6 +956,7 @@
   const REMINDER_DISMISS_KEY = 'punnerrus_backup_dismissed';
   const BACKUP_INTERVAL_MS = 7 * 24 * 60 * 60 * 1000;
   const CSV_NAME = 'punnerrukset.csv';
+  const GOAL_KEY = 'punnerrus_paivatavoite';
 
   function loadData() {
     let raw;
@@ -972,93 +1063,209 @@
     renderStats();
   }
 
+  function loadGoal() {
+    const n = parseInt(localStorage.getItem(GOAL_KEY), 10);
+    if (!Number.isInteger(n) || n < 0 || n > 300) return 0;
+    return n;
+  }
+
+  function applyGoalToInputs() {
+    const n = loadGoal();
+    const range = document.getElementById('goal-range');
+    const input = document.getElementById('goal-input');
+    if (range) range.value = String(n);
+    if (input) input.value = String(n);
+  }
+
+  function onGoalInput(source) {
+    const el = document.getElementById(source === 'range' ? 'goal-range' : 'goal-input');
+    let n = parseInt(el.value, 10);
+    if (!Number.isInteger(n) || n < 0) n = 0;
+    if (n > 300) n = 300;
+    localStorage.setItem(GOAL_KEY, String(n));
+    applyGoalToInputs();
+    renderStats();
+  }
+
+  function sumDates(dates) {
+    return dates.reduce((sum, date) => sum + (data[date] || 0), 0);
+  }
+
+  function cumulativeSeries(counts) {
+    const series = [0];
+    let sum = 0;
+    let stopped = false;
+    counts.forEach(count => {
+      if (stopped || count == null) { stopped = true; series.push(null); return; }
+      sum += count;
+      series.push(sum);
+    });
+    return series;
+  }
+
+  function countsForDates(dates) {
+    return dates.map(date => data[date] || 0);
+  }
+
+  function alignedCounts(currentDates, previousDates) {
+    return currentDates.map((_, index) => index < previousDates.length ? (data[previousDates[index]] || 0) : null);
+  }
+
+  function monthTotals(year) {
+    const totals = [];
+    for (let month = 1; month <= 12; month++) {
+      const prefix = `${year}-${String(month).padStart(2, '0')}-`;
+      totals.push(Object.entries(data).filter(([key]) => key.startsWith(prefix)).reduce((sum, [, value]) => sum + value, 0));
+    }
+    return totals;
+  }
+
+  function yearGoalSeries(year, perDay) {
+    if (!perDay) return null;
+    const series = [0];
+    let days = 0;
+    for (let month = 0; month < 12; month++) {
+      days += new Date(year, month + 1, 0).getDate();
+      series.push(perDay * days);
+    }
+    return series;
+  }
+
+  function dailyGoalSeries(days, perDay) {
+    if (!perDay) return null;
+    return [0, ...Array.from({ length: days }, (_, index) => perDay * (index + 1))];
+  }
+
+  function lineChartSvg(model) {
+    const labels = model.labels;
+    const current = model.current;
+    const previous = model.previous;
+    const goal = model.goal;
+    const step = model.step;
+    const todayIndex = model.todayIndex;
+    const width = 340;
+    const height = 188;
+    const pad = { l: 36, r: 8, t: 14, b: 26 };
+    const days = labels.length;
+    const innerW = width - pad.l - pad.r;
+    const innerH = height - pad.t - pad.b;
+    const values = current.concat(previous || [], goal || []).filter(value => value != null);
+    const yMax = Math.max(1, ...values);
+    const xAt = index => pad.l + (index / days) * innerW;
+    const yAt = value => pad.t + innerH - (value / yMax) * innerH;
+    const pathOf = series => {
+      const parts = [];
+      for (let index = 0; index < series.length; index++) {
+        if (series[index] == null) break;
+        parts.push(`${xAt(index).toFixed(1)} ${yAt(series[index]).toFixed(1)}`);
+      }
+      return parts.length ? `M${parts.join('L')}` : '';
+    };
+    const area = `${pathOf(current)} L${xAt(days).toFixed(1)} ${yAt(0).toFixed(1)} L${xAt(0).toFixed(1)} ${yAt(0).toFixed(1)} Z`;
+    const yLabels = [yMax, Math.round(yMax / 2), 0];
+    const grid = yLabels.map(value => {
+      const y = yAt(value).toFixed(1);
+      return `<line x1="${pad.l}" y1="${y}" x2="${width - pad.r}" y2="${y}" stroke="rgba(255,255,255,0.08)" stroke-width="1"></line>
+        <text x="${pad.l - 6}" y="${y}" fill="#8d998f" font-size="10" text-anchor="end" dominant-baseline="middle">${value}</text>`;
+    }).join('');
+    const shown = new Set([1, days]);
+    for (let index = 1; index <= days; index += step) shown.add(index);
+    const xLabels = labels.map((label, index) => {
+      if (!shown.has(index + 1)) return '';
+      return `<text x="${xAt(index + 1).toFixed(1)}" y="${height - 6}" fill="#8d998f" font-size="10" text-anchor="middle">${label}</text>`;
+    }).join('');
+    const todayDot = todayIndex >= 0
+      ? `<circle cx="${xAt(todayIndex + 1).toFixed(1)}" cy="${yAt(current[todayIndex + 1]).toFixed(1)}" r="4.5" fill="#0b0d0c" stroke="#3ee08f" stroke-width="2"></circle>`
+      : '';
+    const prevPath = previous ? `<path class="line-prev" d="${pathOf(previous)}" fill="none" stroke="rgba(243,246,244,0.38)" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"></path>` : '';
+    const goalPath = goal ? `<path class="line-goal" d="${pathOf(goal)}" fill="none" stroke="#e7c27a" stroke-width="1.6" stroke-dasharray="4 4" stroke-linejoin="round" stroke-linecap="round"></path>` : '';
+    return `<svg viewBox="0 0 ${width} ${height}" role="img" aria-label="Kertyvät punnerrukset">
+      ${grid}
+      <path d="${area}" fill="rgba(62,224,143,0.16)"></path>
+      ${prevPath}
+      ${goalPath}
+      <path class="line-now" d="${pathOf(current)}" fill="none" stroke="#3ee08f" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"></path>
+      ${todayDot}
+      ${xLabels}
+    </svg>`;
+  }
+
+  function renderLegend(showPrevious, showGoal) {
+    const parts = ['<span class="now"><i></i>Tämä jakso</span>'];
+    if (showPrevious) parts.push('<span class="prev"><i></i>Edellinen</span>');
+    if (showGoal) parts.push('<span class="goal"><i></i>Tavoite</span>');
+    document.getElementById('chart-legend').innerHTML = parts.join('');
+  }
+
   function renderStats() {
     const todayStr = today();
+    const perDay = loadGoal();
+    let labels, counts, previousCounts, goal, heroLabel, periodLabel, todayIndex, step, endGoal;
 
     if (currentPeriod === 'week') {
       const dates = getWeekDates(chartOffset);
-      const total = dates.reduce((s,d) => s + (data[d] || 0), 0);
-      const d0 = new Date(dates[0]+'T12:00:00'), d6 = new Date(dates[6]+'T12:00:00');
-      const fmt = d => `${d.getDate()}.${d.getMonth()+1}.`;
-
-      document.getElementById('hero-label').textContent = chartOffset === 0 ? 'Tällä viikolla' : 'Viikko';
-      document.getElementById('hero-num').textContent = total;
-      document.getElementById('chart-period-label').textContent = `${fmt(d0)} – ${fmt(d6)}`;
-
-      const maxVal = Math.max(...dates.map(d => data[d] || 0), 1);
-      const html = dates.map(d => {
-        const val = data[d] || 0;
-        const h = Math.max(val / maxVal * 100, val > 0 ? 8 : 2);
-        const isToday = d === todayStr;
-        const cls = val > 0 ? (isToday ? 'today' : 'has-data') : '';
-        return `<div class="bar-wrap">
-          <div class="bar ${cls}" style="height:${h}%">
-            ${val > 0 ? `<div class="bar-val">${val}</div>` : ''}
-          </div>
-          <div class="bar-label">${weekdayShort(d)}</div>
-        </div>`;
-      }).join('');
-      document.getElementById('bar-chart').innerHTML = html;
-
+      const previousDates = getWeekDates(chartOffset - 1);
+      counts = countsForDates(dates);
+      previousCounts = countsForDates(previousDates);
+      labels = dates.map(weekdayShort);
+      goal = dailyGoalSeries(dates.length, perDay);
+      todayIndex = dates.indexOf(todayStr);
+      step = 1;
+      endGoal = perDay * dates.length;
+      const start = new Date(dates[0] + 'T12:00:00');
+      const end = new Date(dates[6] + 'T12:00:00');
+      const fmt = date => `${date.getDate()}.${date.getMonth() + 1}.`;
+      heroLabel = chartOffset === 0 ? 'Tällä viikolla' : 'Viikko';
+      periodLabel = `${fmt(start)} – ${fmt(end)}`;
     } else if (currentPeriod === 'month') {
       const dates = getMonthDates(chartOffset);
-      const total = dates.reduce((s,d) => s + (data[d] || 0), 0);
-      const m = parseInt(dates[0].split('-')[1]);
-      const y = parseInt(dates[0].split('-')[0]);
-
-      document.getElementById('hero-label').textContent = chartOffset === 0 ? 'Tässä kuussa' : monthLong(m);
-      document.getElementById('hero-num').textContent = total;
-      document.getElementById('chart-period-label').textContent = `${monthLong(m)} ${y}`;
-
-      const maxVal = Math.max(...dates.map(d => data[d] || 0), 1);
-      // show every ~5th label
-      const html = dates.map((d, i) => {
-        const val = data[d] || 0;
-        const h = Math.max(val / maxVal * 100, val > 0 ? 6 : 2);
-        const isToday = d === todayStr;
-        const cls = val > 0 ? (isToday ? 'today' : 'has-data') : '';
-        const day = parseInt(d.split('-')[2]);
-        const showLabel = day === 1 || day % 5 === 0;
-        return `<div class="bar-wrap">
-          <div class="bar ${cls}" style="height:${h}%">
-            ${val > 0 ? `<div class="bar-val">${val}</div>` : ''}
-          </div>
-          <div class="bar-label">${showLabel ? day : ''}</div>
-        </div>`;
-      }).join('');
-      document.getElementById('bar-chart').innerHTML = html;
-
+      const previousDates = getMonthDates(chartOffset - 1);
+      counts = countsForDates(dates);
+      previousCounts = alignedCounts(dates, previousDates);
+      labels = dates.map(date => String(parseInt(date.slice(8), 10)));
+      goal = dailyGoalSeries(dates.length, perDay);
+      todayIndex = dates.indexOf(todayStr);
+      step = 5;
+      endGoal = perDay * dates.length;
+      const month = parseInt(dates[0].slice(5, 7), 10);
+      const year = dates[0].slice(0, 4);
+      heroLabel = chartOffset === 0 ? 'Tässä kuussa' : monthLong(month);
+      periodLabel = `${monthLong(month)} ${year}`;
     } else {
       const months = getYearMonths(chartOffset);
-      const total = Object.entries(data)
-        .filter(([k]) => k.startsWith(String(months[0].year)))
-        .reduce((s,[,v]) => s + v, 0);
-
-      document.getElementById('hero-label').textContent = chartOffset === 0 ? 'Tänä vuonna' : months[0].year;
-      document.getElementById('hero-num').textContent = total;
-      document.getElementById('chart-period-label').textContent = String(months[0].year);
-
-      const monthTotals = months.map(({key}) => {
-        const prefix = key + '-';
-        return Object.entries(data).filter(([k]) => k.startsWith(prefix)).reduce((s,[,v]) => s+v, 0);
-      });
-      const maxVal = Math.max(...monthTotals, 1);
-      const curMonth = `${new Date().getFullYear()}-${String(new Date().getMonth()+1).padStart(2,'0')}`;
-
-      const html = months.map(({key, label}, i) => {
-        const val = monthTotals[i];
-        const h = Math.max(val / maxVal * 100, val > 0 ? 6 : 2);
-        const isThis = key === curMonth;
-        const cls = val > 0 ? (isThis ? 'today' : 'has-data') : '';
-        return `<div class="bar-wrap">
-          <div class="bar ${cls}" style="height:${h}%">
-            ${val > 0 ? `<div class="bar-val">${val}</div>` : ''}
-          </div>
-          <div class="bar-label">${label}</div>
-        </div>`;
-      }).join('');
-      document.getElementById('bar-chart').innerHTML = html;
+      const year = months[0].year;
+      counts = monthTotals(year);
+      previousCounts = monthTotals(year - 1);
+      labels = months.map(month => month.label);
+      goal = yearGoalSeries(year, perDay);
+      const currentKey = `${new Date().getFullYear()}-${String(new Date().getMonth() + 1).padStart(2, '0')}`;
+      todayIndex = chartOffset === 0 ? months.findIndex(month => month.key === currentKey) : -1;
+      step = 1;
+      endGoal = goal ? goal[goal.length - 1] : 0;
+      heroLabel = chartOffset === 0 ? 'Tänä vuonna' : String(year);
+      periodLabel = String(year);
     }
+
+    const current = cumulativeSeries(counts);
+    const previous = cumulativeSeries(previousCounts);
+    const total = current[current.length - 1] || 0;
+    const previousTotal = previous.filter(value => value != null).pop() || 0;
+    document.getElementById('hero-label').textContent = heroLabel;
+    document.getElementById('hero-num').textContent = total;
+    document.getElementById('hero-period').textContent = perDay > 0 ? `punnerrusta · tavoite ${endGoal}` : 'punnerrusta';
+    document.getElementById('chart-period-label').textContent = periodLabel;
+    document.getElementById('goal-hint').textContent = perDay > 0
+      ? `Tässä tahdissa jakson tavoite on ${endGoal} punnerrusta.`
+      : 'Katkoviiva näyttää tavoitetahdin. Nolla piilottaa sen.';
+    document.getElementById('line-chart').innerHTML = lineChartSvg({
+      labels,
+      current,
+      previous: previousTotal > 0 ? previous : null,
+      goal: perDay > 0 ? goal : null,
+      step,
+      todayIndex
+    });
+    renderLegend(previousTotal > 0, perDay > 0);
   }
 
   // ─── ENTRY ────────────────────────────────────────────────────────────
@@ -1203,7 +1410,10 @@
   }
 
   function entriesToCsv(entries) {
-    const lines = ['paiva,punnerrukset'];
+    const lines = [];
+    const goal = loadGoal();
+    if (goal > 0) lines.push(`# tavoite_paiva,${goal}`);
+    lines.push('paiva,punnerrukset');
     Object.keys(entries).sort().forEach(date => {
       const count = entries[date];
       if (!isIsoDate(date) || !isCount(count)) return;
@@ -1265,8 +1475,15 @@
 
   function parseCsv(text) {
     const source = String(text).replace(/^\uFEFF/, '').replace(/\r\n/g, '\n').replace(/\r/g, '\n');
+    let goal = null;
+    source.split('\n').forEach(line => {
+      const match = line.trim().match(/^#\s*tavoite_paiva\s*[,;]\s*(\d+)\s*$/i);
+      if (!match) return;
+      const value = parseInt(match[1], 10);
+      if (value >= 0 && value <= 300) goal = value;
+    });
     const lines = source.split('\n').map(line => line.trim()).filter(line => line !== '' && !line.startsWith('#'));
-    if (lines.length === 0) return { error: 'Tyhjä tiedosto.', entries: {}, skipped: 0, duplicateRows: 0 };
+    if (lines.length === 0) return { error: 'Tyhjä tiedosto.', entries: {}, skipped: 0, duplicateRows: 0, goal: null };
 
     const delim = detectDelim(lines[0]);
     const header = splitCsvLine(lines[0], delim).map(cell => cell.trim().toLowerCase());
@@ -1277,7 +1494,8 @@
         error: 'Otsikkoriviä ei tunnistettu. Tarvitaan sarakkeet paiva ja punnerrukset.',
         entries: {},
         skipped: 0,
-        duplicateRows: 0
+        duplicateRows: 0,
+        goal: null
       };
     }
 
@@ -1294,7 +1512,7 @@
         entries[date] = Math.max(entries[date], count);
       } else entries[date] = count;
     }
-    return { entries, skipped, duplicateRows };
+    return { entries, skipped, duplicateRows, goal };
   }
 
   function mergeData(current, incoming) {
@@ -1427,6 +1645,11 @@
     if (merged.keptLocal) bits.push(`puhelimen suurempi määrä säilyi: ${merged.keptLocal}`);
     if (parsed.duplicateRows) bits.push(`tiedoston päällekkäiset päivät yhdistettiin: ${parsed.duplicateRows}`);
     if (parsed.skipped) bits.push(`ohitettiin rivejä: ${parsed.skipped}`);
+    if (parsed.goal != null) {
+      localStorage.setItem(GOAL_KEY, String(parsed.goal));
+      applyGoalToInputs();
+      bits.push(`päivätavoite ${parsed.goal}`);
+    }
     if (bits.length === 0) bits.push('Ei muutoksia');
     showBackupMessage(bits.join(', ') + '.');
     updateBackupReminder();
@@ -1451,6 +1674,7 @@
   document.getElementById('edit-modal').addEventListener('click', function(e) {
     if (e.target === this) closeModal();
   });
+  applyGoalToInputs();
   renderStats();
   renderBackupStatus();
   updateBackupReminder();

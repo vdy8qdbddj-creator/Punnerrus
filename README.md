@@ -4,7 +4,8 @@ PWA-sovellus päivittäisten punnerrusten seurantaan. Käyttöliittymä on suome
 
 ## Ominaisuudet
 
-- 📊 Tilastot viikko / kuukausi / vuosi -näkymissä
+- 📈 Kertyvä viiva viikolle, kuukaudelle ja vuodelle, edellinen jakso haaleana taustalla
+- 🎯 Päivätavoite liukusäätimellä: katkoviiva näyttää tahdin (tallennetaan puhelimeen, avain `punnerrus_paivatavoite`)
 - 📋 Historia ja merkintöjen muokkaus
 - 📱 Toimii offline (PWA)
 - 💾 Merkinnät tallennetaan puhelimeen (`localStorage`, avain `punnerrus_data`)
@@ -21,7 +22,7 @@ Puhelimessa oleva tieto on edelleen muotoa `{ "VVVV-KK-PP": määrä }`. Vanhat 
 
 Kotinäytön kuvake tulee tiedostosta `icons/apple-touch-icon.png`.
 
-Jos sovellus on jo kotinäytöllä, avaa se kerran verkossa päivityksen jälkeen. Palvelintyöntekijän välimuisti on `punnerrus-v2`, joten uusi versio korvaa vanhan.
+Jos sovellus on jo kotinäytöllä, avaa se kerran verkossa päivityksen jälkeen. Palvelintyöntekijän välimuisti on `punnerrus-v3`, joten uusi versio korvaa vanhan.
 
 ## Varmuuskopio iPhonessa
 
@@ -78,9 +79,10 @@ Tämän osion perusteella tiedoston voi jäsentää ilman arvailua. Vientitiedos
 - Päivät ovat nousevassa järjestyksessä (`2026-01-03` ennen `2026-01-05`).
 - Sama päivä esiintyy korkeintaan kerran.
 - Arvoja ei laiteta lainausmerkkeihin. Päivässä ja määrässä ei ole pilkkua, välilyöntiä eikä desimaalia.
-- `#` alkuista riviä ei kirjoiteta. Tuonti ohittaa sellaisen kommenttina.
+- Rivi, joka alkaa merkillä `#`, ei ole merkintä. Botti ohittaa sen. Vienti kirjoittaa korkeintaan yhden tällaisen rivin, jos päivätavoite on asetettu: `# tavoite_paiva,40`. Luku on tavoite punnerruksia yhtä päivää kohti (0–300), ei kyseisen päivän saldokirjaus. Tuonti palauttaa tavoitteen tästä rivistä. Jos riviä ei ole, puhelimen tavoite jätetään ennalleen.
 
 ```csv
+# tavoite_paiva,40
 paiva,punnerrukset
 2026-01-03,40
 2026-01-05,25

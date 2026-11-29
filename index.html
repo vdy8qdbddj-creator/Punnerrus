@@ -798,6 +798,237 @@
     background: rgba(62,224,143,0.08);
     border-color: rgba(62,224,143,0.4);
   }
+
+  .lihas-banner {
+    background: rgba(231,194,122,0.1);
+    border-color: rgba(231,194,122,0.45);
+  }
+
+  .lihas-banner p { color: var(--text); }
+
+  .section-label {
+    font-size: 12px;
+    color: var(--muted);
+    margin: 18px 4px 8px;
+  }
+
+  .exercise-card, .plan-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 14px;
+    margin-bottom: 10px;
+    box-shadow: var(--shadow);
+  }
+
+  .exercise-card.complete { border-color: rgba(62,224,143,0.35); }
+  .exercise-card.active-timer { border-color: rgba(231,194,122,0.55); }
+
+  .exercise-head, .manage-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  .exercise-name {
+    font-size: 17px;
+    font-weight: 650;
+    line-height: 1.25;
+    word-break: break-word;
+  }
+
+  .exercise-target {
+    font-size: 13px;
+    color: var(--text2);
+    margin-top: 2px;
+  }
+
+  .exercise-state {
+    font-variant-numeric: tabular-nums;
+    font-weight: 700;
+    color: var(--accent);
+    font-size: 15px;
+  }
+
+  .set-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin-top: 12px;
+  }
+
+  .set-btn, .timer-btn, .timer-cancel, .weekday-btn, .unit-toggle button {
+    font: inherit;
+    cursor: pointer;
+  }
+
+  .set-btn {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    background: var(--bg);
+    color: var(--text2);
+    font-size: 16px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    user-select: none;
+  }
+
+  .set-btn.done {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #0d0f0e;
+  }
+
+  .set-btn.next { border-color: var(--goal); color: var(--goal); }
+
+  .set-btn.timing {
+    background: rgba(231,194,122,0.16);
+    border-color: var(--goal);
+    color: var(--goal);
+  }
+
+  .timer-actions {
+    display: flex;
+    gap: 8px;
+    margin-left: auto;
+  }
+
+  .timer-btn {
+    min-width: 92px;
+    height: 44px;
+    padding: 0 12px;
+    border-radius: 12px;
+    border: 1px solid rgba(231,194,122,0.5);
+    background: rgba(231,194,122,0.12);
+    color: var(--goal);
+    font-size: 15px;
+    font-weight: 650;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+
+  .timer-cancel {
+    height: 44px;
+    padding: 0 12px;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    background: transparent;
+    color: var(--text2);
+    font-size: 13px;
+  }
+
+  .set-btn:active, .timer-btn:active, .timer-cancel:active, .weekday-btn:active { opacity: 0.82; }
+
+  .weekday-row, .unit-toggle { display: flex; gap: 6px; }
+
+  .weekday-btn, .unit-toggle button {
+    flex: 1;
+    height: 40px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: var(--bg);
+    color: var(--text2);
+    font-size: 13px;
+    font-weight: 650;
+  }
+
+  .weekday-btn.active, .unit-toggle button.active {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #0d0f0e;
+  }
+
+  .plan-hint { margin-top: 10px; }
+
+  .manage-item {
+    padding: 12px 14px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    margin-bottom: 8px;
+  }
+
+  .manage-text { flex: 1; min-width: 0; }
+  .manage-text .exercise-name,
+  .manage-text .exercise-target {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .history-detail {
+    margin-top: 4px;
+    font-size: 12px;
+    color: var(--muted);
+    line-height: 1.4;
+  }
+
+  .lihas-history-item { align-items: flex-start; }
+  .lihas-history-item .history-count { padding-top: 2px; }
+
+  .sheet-label {
+    display: block;
+    font-size: 12px;
+    color: var(--text2);
+    margin-bottom: 6px;
+  }
+
+  .modal input.sheet-input {
+    width: 100%;
+    padding: 12px 14px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    color: var(--text);
+    font-size: 16px;
+    font-weight: 500;
+    text-align: left;
+    outline: none;
+    margin-bottom: 12px;
+    -webkit-appearance: none;
+    color-scheme: dark;
+  }
+
+  .modal input.sheet-input:focus { border-color: var(--accent); }
+
+  .unit-toggle { margin-bottom: 12px; }
+
+  .sheet-error {
+    font-size: 12px;
+    color: var(--danger);
+    min-height: 18px;
+    margin-bottom: 8px;
+  }
+
+  .link-danger {
+    display: block;
+    width: 100%;
+    margin-top: 14px;
+    background: none;
+    border: none;
+    color: var(--danger);
+    font: inherit;
+    font-size: 14px;
+    padding: 10px;
+    cursor: pointer;
+  }
+
+  .link-danger[hidden] { display: none; }
+
+  .modal {
+    max-height: 92dvh;
+    overflow-y: auto;
+    padding-bottom: calc(28px + env(safe-area-inset-bottom));
+  }
+
+  .nav-btn { padding: 12px 2px; font-size: 10px; }
+  .nav-btn span { white-space: nowrap; }
+
+  .bottom-nav { padding-bottom: env(safe-area-inset-bottom); }
 </style>
 </head>
 <body>
@@ -812,6 +1043,12 @@
   </div>
 
   <div class="scrollable">
+    <div id="lihas-banner" class="backup-banner lihas-banner" hidden>
+      <p id="lihas-banner-text"></p>
+      <div class="backup-banner-actions">
+        <button type="button" class="banner-go" onclick="showPage('lihas')">Avaa lihaskunto</button>
+      </div>
+    </div>
     <div id="backup-banner" class="backup-banner" hidden>
       <p id="backup-banner-text"></p>
       <div class="backup-banner-actions">
@@ -872,6 +1109,39 @@
   </div>
 </div>
 
+<!-- PAGE: LIHASKUNTO -->
+<div id="page-lihas" class="page">
+  <div class="header">
+    <div>
+      <div class="title">Lihaskunto<span>.</span></div>
+      <div class="subtitle" id="lihas-subtitle">Tänään</div>
+    </div>
+  </div>
+  <div class="scrollable">
+    <div class="stats-section">
+      <div class="hero-stat">
+        <div class="hero-label" id="lihas-hero-label">Tänään</div>
+        <div class="hero-num" id="lihas-progress-num">0/0</div>
+        <div class="hero-period" id="lihas-progress-caption" aria-live="polite">liikettä tehty</div>
+      </div>
+      <div id="lihas-checklist"></div>
+
+      <div class="section-label">Lihaskuntopäivät</div>
+      <div class="plan-card">
+        <div class="weekday-row" id="weekday-row"></div>
+        <p class="goal-hint plan-hint">Valitse päivät, jolloin sovellus muistuttaa lihaskunnosta. Aluksi muistutus on tiistaina ja perjantaina.</p>
+      </div>
+
+      <div class="section-label">Liikkeet</div>
+      <div id="exercise-manage"></div>
+      <button type="button" class="secondary-btn" onclick="openExerciseModal()">Lisää liike</button>
+
+      <div class="section-label">Aiemmat päivät</div>
+      <div id="lihas-history"></div>
+    </div>
+  </div>
+</div>
+
 <!-- PAGE: BACKUP -->
 <div id="page-backup" class="page">
   <div class="history-header">
@@ -881,8 +1151,10 @@
   <div class="backup-section">
     <div class="backup-card">
       <div class="backup-status" id="backup-status">Viimeisin varmuuskopio: ei vielä tehty</div>
-      <p>Merkinnät ovat vain tässä puhelimessa, kunnes viet ne tiedostoon. Tallenna sama tiedosto aina Dropboxiin, niin terveysbotti näkee historian.</p>
+      <div class="backup-status" id="lihas-backup-status">Lihaskunnon varmuuskopio: ei vielä tehty</div>
+      <p>Merkinnät ovat vain tässä puhelimessa, kunnes viet ne tiedostoon. Tallenna sama punnerrustiedosto aina Dropboxiin, niin terveysbotti näkee historian. Lihaskunto on eri tiedosto samassa kansiossa.</p>
       <div class="backup-path">Dropbox / Terveys / punnerrukset.csv</div>
+      <div class="backup-path">Dropbox / Terveys / lihaskunto.csv</div>
     </div>
     <div class="backup-card">
       <h2>Vie tiedosto</h2>
@@ -898,8 +1170,22 @@
       </div>
     </div>
     <div class="backup-card">
+      <h2>Vie lihaskunto</h2>
+      <p>Liikkeet, viikonpäivät ja kuitatut sarjat. Tämä ei muuta punnerrukset.csv-tiedostoa.</p>
+      <ol class="backup-steps">
+        <li>Paina <strong>Jaa lihaskunto</strong>.</li>
+        <li>Valitse <strong>Tallenna tiedostoihin</strong>.</li>
+        <li>Avaa Dropbox ja kansio <strong>Terveys</strong>.</li>
+        <li>Nimeksi <strong>lihaskunto.csv</strong> ja korvaa vanha tiedosto.</li>
+      </ol>
+      <div class="backup-actions">
+        <button type="button" class="save-btn" id="share-lihas-btn" onclick="shareLihasBackup()">Jaa lihaskunto</button>
+        <button type="button" class="secondary-btn" id="download-lihas-btn" onclick="downloadLihasBackup()">Lataa lihaskunto.csv</button>
+      </div>
+    </div>
+    <div class="backup-card">
       <h2>Tuo tiedosto</h2>
-      <p>Yhdistää rivit puhelimen merkintöihin. Samaa päivää ei tule kahdesti: jos määrät eroavat, suurempi jää voimaan. Puhelimen muita päiviä ei poisteta.</p>
+      <p>Tuo punnerrukset.csv tai lihaskunto.csv. Tiedosto tunnistetaan otsikosta, eikä toisen lajin merkintöjä muuteta. Samaa päivää ei tule kahdesti: jos määrät eroavat, suurempi jää voimaan. Puhelimen muita päiviä ei poisteta.</p>
       <div class="backup-actions">
         <label class="secondary-btn file-label" id="import-backup-btn">
           Tuo tiedosto
@@ -937,16 +1223,51 @@
 <div class="bottom-nav">
   <button class="nav-btn active" id="nav-stats" onclick="showPage('stats')">
     <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 16.5l4.2-4.2 2.8 2.8 6.2-7.2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-    Tilastot
+    <span>Tilastot</span>
+  </button>
+  <button class="nav-btn" id="nav-lihas" onclick="showPage('lihas')">
+    <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9v6M18 9v6M3.5 10.5v3M20.5 10.5v3M6 12h12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+    <span>Lihaskunto</span>
   </button>
   <button class="nav-btn" id="nav-history" onclick="showPage('history')">
     <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 7h11M8 12h11M8 17h11M5 7h.01M5 12h.01M5 17h.01" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
-    Historia
+    <span>Historia</span>
   </button>
   <button class="nav-btn" id="nav-backup" onclick="showPage('backup')">
     <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v10m0 0l-3.5-3.5M12 14l3.5-3.5M5 18h14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-    Varmuus
+    <span>Varmuus</span>
   </button>
+</div>
+
+<div class="modal-overlay" id="exercise-modal">
+  <div class="modal">
+    <div class="modal-title" id="exercise-modal-title">Uusi liike</div>
+    <label class="sheet-label" for="ex-name">Nimi</label>
+    <input type="text" class="sheet-input" id="ex-name" maxlength="40" autocomplete="off" enterkeyhint="next" oninput="updateExercisePreview()">
+    <div class="input-row">
+      <div class="input-group">
+        <label for="ex-sets">Sarjat</label>
+        <input type="number" id="ex-sets" min="1" max="20" inputmode="numeric" value="3" oninput="updateExercisePreview()">
+      </div>
+      <div class="input-group">
+        <label for="ex-reps" id="ex-reps-label">Toistot</label>
+        <input type="number" id="ex-reps" min="1" max="999" inputmode="numeric" value="10" oninput="updateExercisePreview()">
+      </div>
+    </div>
+    <div class="unit-toggle" role="group" aria-label="Yksikkö">
+      <button type="button" id="unit-kpl" class="active" onclick="setExerciseUnit('kpl')">Toistot</button>
+      <button type="button" id="unit-s" onclick="setExerciseUnit('s')">Sekunnit</button>
+    </div>
+    <label class="sheet-label" for="ex-qualifier">Tarkenne, valinnainen</label>
+    <input type="text" class="sheet-input" id="ex-qualifier" maxlength="20" autocomplete="off" placeholder="esim. jalka" oninput="updateExercisePreview()">
+    <p class="goal-hint" id="ex-preview"></p>
+    <div class="sheet-error" id="ex-error"></div>
+    <div class="modal-btns">
+      <button type="button" class="modal-cancel" onclick="closeExerciseModal()">Peruuta</button>
+      <button type="button" class="modal-save" onclick="saveExerciseModal()">Tallenna</button>
+    </div>
+    <button type="button" class="link-danger" id="ex-delete" hidden onclick="deleteExerciseFromModal()">Poista liike</button>
+  </div>
 </div>
 
 <script>
@@ -957,6 +1278,11 @@
   const BACKUP_INTERVAL_MS = 7 * 24 * 60 * 60 * 1000;
   const CSV_NAME = 'punnerrukset.csv';
   const GOAL_KEY = 'punnerrus_paivatavoite';
+  const EXERCISE_KEY = 'lihaskunto_exercises';
+  const LOG_KEY = 'lihaskunto_log';
+  const DAYS_KEY = 'lihaskunto_days';
+  const LIHAS_BACKUP_KEY = 'lihaskunto_last_backup';
+  const LIHAS_CSV_NAME = 'lihaskunto.csv';
 
   function loadData() {
     let raw;
@@ -984,6 +1310,11 @@
   let currentPeriod = 'week';
   let chartOffset = 0;
   let editingDate = null;
+  let editingExerciseId = null;
+  let exerciseUnit = 'kpl';
+  let timer = null;
+  let audioCtx = null;
+  let wakeLock = null;
 
   // ─── DATE HELPERS ────────────────────────────────────────────────────
   function today() {
@@ -1386,6 +1717,7 @@
     document.getElementById(`nav-${page}`).classList.add('active');
     if (page === 'history') renderHistory();
     if (page === 'backup') renderBackupStatus();
+    if (page === 'lihas') renderLihas();
   }
 
   // ─── BACKUP ───────────────────────────────────────────────────────────
@@ -1528,25 +1860,44 @@
     return { next, added, raised, keptLocal, same };
   }
 
-  function backupIsStale() {
-    if (Object.keys(data).length === 0) return false;
-    const stamp = localStorage.getItem(BACKUP_KEY);
+  function stampIsStale(key) {
+    const stamp = localStorage.getItem(key);
     if (!stamp) return true;
     const time = Date.parse(stamp);
     if (Number.isNaN(time)) return true;
     return Date.now() - time > BACKUP_INTERVAL_MS;
   }
 
+  function pushBackupStale() {
+    if (Object.keys(data).length === 0) return false;
+    return stampIsStale(BACKUP_KEY);
+  }
+
+  function backupIsStale() {
+    return pushBackupStale() || lihasBackupStale();
+  }
+
   function updateBackupReminder() {
     const banner = document.getElementById('backup-banner');
     const dismissed = sessionStorage.getItem(REMINDER_DISMISS_KEY) === '1';
-    const show = backupIsStale() && !dismissed;
+    const pushStale = pushBackupStale();
+    const muscleStale = lihasBackupStale();
+    const show = (pushStale || muscleStale) && !dismissed;
     banner.hidden = !show;
     if (!show) return;
-    const stamp = localStorage.getItem(BACKUP_KEY);
-    document.getElementById('backup-banner-text').textContent = stamp
-      ? 'Viimeisin varmuuskopio on yli viikon vanha. Vie historia tiedostoon, niin se säilyy myös jos puhelimen tiedot tyhjennetään.'
-      : 'Historia on vain tässä puhelimessa. Tee varmuuskopio tiedostoon, niin se ei katoa.';
+    const el = document.getElementById('backup-banner-text');
+    if (pushStale && !muscleStale) {
+      const stamp = localStorage.getItem(BACKUP_KEY);
+      el.textContent = stamp
+        ? 'Viimeisin varmuuskopio on yli viikon vanha. Vie historia tiedostoon, niin se säilyy myös jos puhelimen tiedot tyhjennetään.'
+        : 'Historia on vain tässä puhelimessa. Tee varmuuskopio tiedostoon, niin se ei katoa.';
+      return;
+    }
+    if (muscleStale && !pushStale) {
+      el.textContent = 'Lihaskunnon merkinnät ovat vain tässä puhelimessa. Vie myös lihaskunto.csv Dropbox-kansioon Terveys.';
+      return;
+    }
+    el.textContent = 'Punnerrukset ja lihaskunto ovat vain tässä puhelimessa. Vie molemmat CSV-tiedostot Dropbox-kansioon Terveys.';
   }
 
   function dismissBackupReminder() {
@@ -1560,6 +1911,11 @@
     document.getElementById('backup-status').textContent = (!when || Number.isNaN(when.getTime()))
       ? 'Viimeisin varmuuskopio: ei vielä tehty'
       : `Viimeisin varmuuskopio: ${when.getDate()}.${when.getMonth() + 1}.${when.getFullYear()}`;
+    const lihasStamp = localStorage.getItem(LIHAS_BACKUP_KEY);
+    const lihasWhen = lihasStamp ? new Date(lihasStamp) : null;
+    document.getElementById('lihas-backup-status').textContent = (!lihasWhen || Number.isNaN(lihasWhen.getTime()))
+      ? 'Lihaskunnon varmuuskopio: ei vielä tehty'
+      : `Lihaskunnon varmuuskopio: ${lihasWhen.getDate()}.${lihasWhen.getMonth() + 1}.${lihasWhen.getFullYear()}`;
   }
 
   function markBackupDone() {
@@ -1576,10 +1932,11 @@
     el.scrollIntoView({ block: 'center' });
   }
 
-  function shareableFile(csv) {
+  function shareableFile(csv, name) {
     if (!navigator.canShare) return null;
+    const filename = name || CSV_NAME;
     for (const type of ['text/csv', 'text/plain']) {
-      const file = new File([csv], CSV_NAME, { type });
+      const file = new File([csv], filename, { type });
       try {
         if (navigator.canShare({ files: [file] })) return file;
       } catch { /* this browser rejects the probe */ }
@@ -1627,6 +1984,10 @@
       showBackupMessage('Tiedoston lukeminen epäonnistui.', true);
       return;
     }
+    if (detectCsvKind(text) === 'lihas') {
+      importLihasText(text);
+      return;
+    }
     const parsed = parseCsv(text);
     if (parsed.error) { showBackupMessage(parsed.error, true); return; }
     if (Object.keys(parsed.entries).length === 0) {
@@ -1655,6 +2016,965 @@
     updateBackupReminder();
   }
 
+  // ─── LIHASKUNTO ───────────────────────────────────────────────────────
+  // Omat avaimet. Ei kirjoita punnerrus_data- eikä punnerrus_paivatavoite-avaimiin.
+  const WEEKDAY_CODE = ['su', 'ma', 'ti', 'ke', 'to', 'pe', 'la'];
+  const CODE_TO_WEEKDAY = { su: 0, ma: 1, ti: 2, ke: 3, to: 4, pe: 5, la: 6 };
+  const WEEKDAY_NAME = {
+    sunnuntai: 0, maanantai: 1, tiistai: 2, keskiviikko: 3,
+    torstai: 4, perjantai: 5, lauantai: 6
+  };
+
+  function defaultExercises() {
+    return [
+      { id: 'kyykky', name: 'Kyykky', sets: 3, reps: 15, unit: 'kpl', qualifier: '' },
+      { id: 'askelkyykky', name: 'Askelkyykky', sets: 3, reps: 10, unit: 'kpl', qualifier: 'jalka' },
+      { id: 'lantionnosto', name: 'Lantionnosto', sets: 3, reps: 15, unit: 'kpl', qualifier: '' },
+      { id: 'lankku', name: 'Lankku', sets: 3, reps: 30, unit: 's', qualifier: '' }
+    ];
+  }
+
+  function esc(value) {
+    return String(value)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
+  function csvCell(value) {
+    const text = String(value ?? '');
+    if (/[",\n\r]/.test(text)) return `"${text.replace(/"/g, '""')}"`;
+    return text;
+  }
+
+  function clampStoredInt(value, min, max) {
+    let n = value;
+    if (typeof n === 'number' && Number.isFinite(n)) n = Math.round(n);
+    else if (typeof n === 'string' && /^\d+$/.test(n.trim())) n = parseInt(n.trim(), 10);
+    else return null;
+    if (!Number.isInteger(n) || n < min || n > max) return null;
+    return n;
+  }
+
+  function parseBoundedInt(raw, min, max) {
+    if (raw == null) return null;
+    const value = String(raw).trim().replace(/\s/g, '');
+    if (!/^\d+$/.test(value)) return null;
+    const n = parseInt(value, 10);
+    if (n < min || n > max) return null;
+    return n;
+  }
+
+  function cleanName(value, max) {
+    if (typeof value !== 'string') return null;
+    const name = value.replace(/[\r\n]+/g, ' ').replace(/\s+/g, ' ').trim();
+    if (!name || name.length > max) return null;
+    return name;
+  }
+
+  function slugPiece(name) {
+    const slug = name.toLowerCase()
+      .replace(/ä/g, 'a').replace(/ö/g, 'o').replace(/å/g, 'a')
+      .replace(/[^a-z0-9]+/g, '-')
+      .replace(/^-|-$/g, '')
+      .slice(0, 24);
+    return slug || 'liike';
+  }
+
+  function createExerciseId(name, list) {
+    const used = new Set(list.map(ex => ex.id));
+    const base = slugPiece(name);
+    let id = base;
+    let n = 2;
+    while (used.has(id)) {
+      id = `${base}-${n++}`;
+      if (id.length > 41) id = `liike-${n}`;
+    }
+    return id;
+  }
+
+  function sanitizeExercise(item, withDone) {
+    if (!item || typeof item !== 'object') return null;
+    const name = cleanName(item.name, 40);
+    const unit = item.unit === 's' ? 's' : item.unit === 'kpl' ? 'kpl' : null;
+    if (!name || !unit) return null;
+    const sets = clampStoredInt(item.sets, 1, 20);
+    const reps = clampStoredInt(item.reps, 1, unit === 's' ? 3600 : 999);
+    if (sets == null || reps == null) return null;
+    let qualifier = '';
+    if (typeof item.qualifier === 'string') {
+      qualifier = item.qualifier.replace(/[\r\n]+/g, ' ').replace(/\s+/g, ' ').trim().replace(/^\/+/, '');
+      if (qualifier.length > 20) return null;
+    }
+    const ex = { id: '', name, sets, reps, unit, qualifier };
+    if (typeof item.id === 'string' && /^[a-z0-9][a-z0-9-]{0,40}$/.test(item.id)) ex.id = item.id;
+    if (withDone) {
+      const done = clampStoredInt(item.done, 0, sets);
+      ex.done = done == null ? 0 : done;
+    }
+    return ex;
+  }
+
+  function saveExercises(list) {
+    localStorage.setItem(EXERCISE_KEY, JSON.stringify(list));
+  }
+
+  function loadExercises() {
+    const raw = localStorage.getItem(EXERCISE_KEY);
+    if (raw == null) {
+      const seeded = defaultExercises();
+      saveExercises(seeded);
+      return seeded.map(ex => ({ ...ex }));
+    }
+    let parsed;
+    try { parsed = JSON.parse(raw); }
+    catch { parsed = null; }
+    if (!Array.isArray(parsed)) {
+      const seeded = defaultExercises();
+      saveExercises(seeded);
+      return seeded.map(ex => ({ ...ex }));
+    }
+    const cleaned = [];
+    parsed.forEach(item => {
+      const ex = sanitizeExercise(item, false);
+      if (!ex) return;
+      if (!ex.id || cleaned.some(other => other.id === ex.id)) ex.id = createExerciseId(ex.name, cleaned);
+      cleaned.push(ex);
+    });
+    if (JSON.stringify(cleaned) !== JSON.stringify(parsed)) saveExercises(cleaned);
+    return cleaned.map(ex => ({ ...ex }));
+  }
+
+  function saveLog(log) {
+    localStorage.setItem(LOG_KEY, JSON.stringify(log));
+  }
+
+  function loadLog() {
+    const raw = localStorage.getItem(LOG_KEY);
+    if (raw == null) return {};
+    let parsed;
+    try { parsed = JSON.parse(raw); }
+    catch { return {}; }
+    if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) return {};
+    const cleaned = {};
+    Object.keys(parsed).forEach(date => {
+      if (!isIsoDate(date)) return;
+      const day = parsed[date];
+      const list = day && Array.isArray(day.exercises) ? day.exercises : null;
+      if (!list) return;
+      const exercises = [];
+      list.forEach(item => {
+        const ex = sanitizeExercise(item, true);
+        if (!ex) return;
+        if (!ex.id || exercises.some(other => other.id === ex.id)) ex.id = createExerciseId(ex.name, exercises);
+        exercises.push(ex);
+      });
+      if (exercises.some(ex => ex.done > 0)) cleaned[date] = { exercises };
+    });
+    if (JSON.stringify(cleaned) !== JSON.stringify(parsed)) saveLog(cleaned);
+    return cleaned;
+  }
+
+  function loadDays() {
+    const raw = localStorage.getItem(DAYS_KEY);
+    if (raw == null) return [2, 5];
+    try {
+      const arr = JSON.parse(raw);
+      if (!Array.isArray(arr)) return [2, 5];
+      const days = [];
+      arr.forEach(n => {
+        if (Number.isInteger(n) && n >= 0 && n <= 6 && !days.includes(n)) days.push(n);
+      });
+      return days;
+    } catch {
+      return [2, 5];
+    }
+  }
+
+  function isTrainingDay(date) {
+    return loadDays().includes((date || new Date()).getDay());
+  }
+
+  function sameExercise(a, b) {
+    return a.id === b.id && a.name === b.name && a.sets === b.sets && a.reps === b.reps && a.unit === b.unit && a.qualifier === b.qualifier;
+  }
+
+  function catalogIsDefault(list) {
+    const defaults = defaultExercises();
+    if (list.length !== defaults.length) return false;
+    return list.every((ex, index) => sameExercise(ex, defaults[index]));
+  }
+
+  function exercisesDifferFromDefault() {
+    if (localStorage.getItem(EXERCISE_KEY) == null) return false;
+    return !catalogIsDefault(loadExercises());
+  }
+
+  function daysDifferFromDefault() {
+    if (localStorage.getItem(DAYS_KEY) == null) return false;
+    const days = loadDays().slice().sort((a, b) => a - b);
+    return days.length !== 2 || days[0] !== 2 || days[1] !== 5;
+  }
+
+  function lihasBackupStale() {
+    const worth = Object.keys(loadLog()).length > 0 || daysDifferFromDefault() || exercisesDifferFromDefault();
+    if (!worth) return false;
+    return stampIsStale(LIHAS_BACKUP_KEY);
+  }
+
+  function formatDose(ex) {
+    if (ex.unit === 's') return `${ex.reps} s`;
+    if (ex.qualifier) return `${ex.reps}/${ex.qualifier}`;
+    return String(ex.reps);
+  }
+
+  function formatTarget(ex) {
+    return `${ex.sets} × ${formatDose(ex)}`;
+  }
+
+  function formatClock(total) {
+    const seconds = Math.max(0, total | 0);
+    return `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, '0')}`;
+  }
+
+  function todayPlan() {
+    const catalog = loadExercises();
+    const day = loadLog()[today()];
+    const doneById = {};
+    if (day) day.exercises.forEach(ex => { doneById[ex.id] = ex.done; });
+    return catalog.map(ex => ({
+      ...ex,
+      done: Math.min(doneById[ex.id] || 0, ex.sets)
+    }));
+  }
+
+  function saveToday(plan) {
+    const log = loadLog();
+    const key = today();
+    if (!plan.some(ex => ex.done > 0)) delete log[key];
+    else {
+      log[key] = {
+        exercises: plan.map(ex => ({
+          id: ex.id,
+          name: ex.name,
+          sets: ex.sets,
+          reps: ex.reps,
+          unit: ex.unit,
+          qualifier: ex.qualifier || '',
+          done: ex.done
+        }))
+      };
+    }
+    saveLog(log);
+  }
+
+  function persistTodayFromCatalog() {
+    if (timer) {
+      const updated = loadExercises().find(ex => ex.id === timer.exerciseId);
+      if (!updated || updated.unit !== 's' || timer.setIndex >= updated.sets) stopTimer();
+    }
+    saveToday(todayPlan());
+    if (document.getElementById('page-lihas').classList.contains('active')) renderLihas();
+    updateLihasNotice();
+    updateBackupReminder();
+  }
+
+  function renderLihasHero() {
+    const plan = todayPlan();
+    const total = plan.length;
+    const done = plan.filter(ex => ex.done >= ex.sets).length;
+    const training = isTrainingDay();
+    const num = document.getElementById('lihas-progress-num');
+    document.getElementById('lihas-hero-label').textContent = training ? 'Tänään · lihaskuntopäivä' : 'Tänään';
+    num.textContent = total ? `${done}/${total}` : '0';
+    num.style.fontSize = num.textContent.length > 4 ? '42px' : '';
+    let caption = 'lisää ensimmäinen liike';
+    if (total && done >= total) caption = 'kaikki liikkeet tehty';
+    else if (total) caption = 'liikettä tehty';
+    document.getElementById('lihas-progress-caption').textContent = caption;
+  }
+
+  function timerLabel(ex) {
+    if (!timer || timer.exerciseId !== ex.id) return `▶ ${formatClock(ex.reps)}`;
+    const clock = formatClock(timer.remaining);
+    return timer.running ? clock : `${clock} tauolla`;
+  }
+
+  function renderChecklist() {
+    const plan = todayPlan();
+    const root = document.getElementById('lihas-checklist');
+    if (!plan.length) {
+      root.innerHTML = `<div class="empty-state"><div class="empty-icon">💪</div>Ei liikkeitä.<br>Lisää ensimmäinen alta.</div>`;
+      return;
+    }
+    root.innerHTML = plan.map(ex => {
+      const complete = ex.done >= ex.sets;
+      const timing = !!(timer && timer.exerciseId === ex.id);
+      const buttons = [];
+      for (let i = 0; i < ex.sets; i++) {
+        const done = i < ex.done;
+        const isNext = !done && i === ex.done;
+        const cls = ['set-btn'];
+        if (done) cls.push('done');
+        else if (timing && isNext) cls.push('timing');
+        else if (isNext) cls.push('next');
+        const label = `${ex.name}, sarja ${i + 1}${done ? ', tehty' : ''}`;
+        buttons.push(`<button type="button" class="${cls.join(' ')}" aria-pressed="${done}" aria-label="${esc(label)}" onclick="toggleSet('${ex.id}', ${i})">${i + 1}</button>`);
+      }
+      let timerHtml = '';
+      if (ex.unit === 's' && !complete) {
+        const cancel = timing ? `<button type="button" class="timer-cancel" onclick="cancelTimer()">Peruuta</button>` : '';
+        timerHtml = `<div class="timer-actions"><button type="button" class="timer-btn" onclick="onTimerButton('${ex.id}')"><span id="timer-readout-${ex.id}">${esc(timerLabel(ex))}</span></button>${cancel}</div>`;
+      }
+      const cardCls = ['exercise-card'];
+      if (complete) cardCls.push('complete');
+      if (timing) cardCls.push('active-timer');
+      return `<article class="${cardCls.join(' ')}">
+        <div class="exercise-head">
+          <div>
+            <div class="exercise-name">${esc(ex.name)}</div>
+            <div class="exercise-target">${esc(formatTarget(ex))}</div>
+          </div>
+          <div class="exercise-state">${ex.done}/${ex.sets}</div>
+        </div>
+        <div class="set-row">${buttons.join('')}${timerHtml}</div>
+      </article>`;
+    }).join('');
+  }
+
+  function renderWeekdays() {
+    const selected = new Set(loadDays());
+    const order = [1, 2, 3, 4, 5, 6, 0];
+    const labels = { 1: 'Ma', 2: 'Ti', 3: 'Ke', 4: 'To', 5: 'Pe', 6: 'La', 0: 'Su' };
+    document.getElementById('weekday-row').innerHTML = order.map(day => {
+      const on = selected.has(day);
+      return `<button type="button" class="weekday-btn${on ? ' active' : ''}" aria-pressed="${on}" onclick="toggleTrainingDay(${day})">${labels[day]}</button>`;
+    }).join('');
+  }
+
+  function renderManage() {
+    const list = loadExercises();
+    const root = document.getElementById('exercise-manage');
+    if (!list.length) {
+      root.innerHTML = `<div class="empty-state">Ei liikkeitä.</div>`;
+      return;
+    }
+    root.innerHTML = list.map(ex => `<div class="manage-item">
+      <div class="manage-text">
+        <div class="exercise-name">${esc(ex.name)}</div>
+        <div class="exercise-target">${esc(formatTarget(ex))}</div>
+      </div>
+      <button type="button" class="edit-btn" aria-label="Muokkaa: ${esc(ex.name)}" onclick="openExerciseModal('${ex.id}')">✎</button>
+    </div>`).join('');
+  }
+
+  function renderLihasHistory() {
+    const log = loadLog();
+    const todayStr = today();
+    const dates = Object.keys(log).filter(date => date !== todayStr).sort((a, b) => b.localeCompare(a));
+    const root = document.getElementById('lihas-history');
+    if (!dates.length) {
+      root.innerHTML = `<div class="empty-state"><div class="empty-icon">📋</div>Ei aiempia päiviä.<br>Kuitatut sarjat jäävät tähän.</div>`;
+      return;
+    }
+    const byMonth = {};
+    dates.forEach(date => {
+      const key = date.slice(0, 7);
+      if (!byMonth[key]) byMonth[key] = [];
+      byMonth[key].push(date);
+    });
+    const weekdays = ['su', 'ma', 'ti', 'ke', 'to', 'pe', 'la'];
+    let html = '';
+    Object.keys(byMonth).sort((a, b) => b.localeCompare(a)).forEach(key => {
+      const [year, month] = key.split('-');
+      html += `<div class="history-month"><div class="month-header"><span>${monthLong(parseInt(month, 10))} ${year}</span></div>`;
+      byMonth[key].forEach(date => {
+        const list = log[date].exercises;
+        const finished = list.filter(ex => ex.done >= ex.sets).length;
+        const wd = weekdays[new Date(date + 'T12:00:00').getDay()];
+        const dayNum = parseInt(date.slice(8), 10);
+        const monthName = monthLong(parseInt(date.slice(5, 7), 10)).slice(0, 3);
+        const detail = list.map(ex => `${esc(ex.name)} ${ex.done}/${ex.sets}`).join(' · ');
+        html += `<div class="history-item lihas-history-item">
+          <div class="history-date">${dayNum}. ${monthName}. <span style="color:var(--muted)">${wd}</span><div class="history-detail">${detail}</div></div>
+          <div class="history-count">${finished}/${list.length}</div>
+        </div>`;
+      });
+      html += '</div>';
+    });
+    root.innerHTML = html;
+  }
+
+  function renderLihas() {
+    const now = new Date();
+    const names = ['sunnuntai', 'maanantai', 'tiistai', 'keskiviikko', 'torstai', 'perjantai', 'lauantai'];
+    document.getElementById('lihas-subtitle').textContent = `${names[now.getDay()]} ${now.getDate()}.${now.getMonth() + 1}.`;
+    renderLihasHero();
+    renderChecklist();
+    renderWeekdays();
+    renderManage();
+    renderLihasHistory();
+  }
+
+  function updateLihasNotice() {
+    const plan = todayPlan();
+    const total = plan.length;
+    const done = plan.filter(ex => ex.done >= ex.sets).length;
+    const show = isTrainingDay() && total > 0 && done < total;
+    const banner = document.getElementById('lihas-banner');
+    banner.hidden = !show;
+    if (show) {
+      document.getElementById('lihas-banner-text').textContent = `Tänään on lihaskuntopäivä. ${done}/${total} liikettä tehty.`;
+    }
+  }
+
+  function toggleTrainingDay(day) {
+    const days = loadDays();
+    const next = days.includes(day) ? days.filter(item => item !== day) : days.concat(day);
+    localStorage.setItem(DAYS_KEY, JSON.stringify(next.slice().sort((a, b) => a - b)));
+    renderLihasHero();
+    renderWeekdays();
+    updateLihasNotice();
+    updateBackupReminder();
+  }
+
+  function toggleSet(id, index) {
+    const plan = todayPlan();
+    const ex = plan.find(item => item.id === id);
+    if (!ex || index < 0 || index >= ex.sets) return;
+    ex.done = index < ex.done ? index : index + 1;
+    if (timer && timer.exerciseId === id && ex.done > timer.setIndex) stopTimer();
+    saveToday(plan);
+    renderLihas();
+    updateLihasNotice();
+    updateBackupReminder();
+  }
+
+  function primeAudio() {
+    try {
+      const Ctx = window.AudioContext || window.webkitAudioContext;
+      if (!Ctx) return;
+      if (!audioCtx) audioCtx = new Ctx();
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+    } catch { /* ääni ei ole pakollinen */ }
+  }
+
+  function beep() {
+    try {
+      primeAudio();
+      if (!audioCtx) return;
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = 'sine';
+      osc.frequency.value = 880;
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      const t = audioCtx.currentTime;
+      gain.gain.setValueAtTime(0.0001, t);
+      gain.gain.exponentialRampToValueAtTime(0.07, t + 0.02);
+      gain.gain.exponentialRampToValueAtTime(0.0001, t + 0.32);
+      osc.start(t);
+      osc.stop(t + 0.34);
+    } catch { /* ääni ei ole pakollinen */ }
+  }
+
+  async function requestWake() {
+    try {
+      if (!navigator.wakeLock || wakeLock) return;
+      wakeLock = await navigator.wakeLock.request('screen');
+      wakeLock.addEventListener('release', () => { wakeLock = null; });
+    } catch { wakeLock = null; }
+  }
+
+  async function releaseWake() {
+    const current = wakeLock;
+    wakeLock = null;
+    try { if (current) await current.release(); }
+    catch { /* ignore */ }
+  }
+
+  function stopTimer() {
+    if (!timer) return;
+    if (timer.handle) clearInterval(timer.handle);
+    timer = null;
+    releaseWake();
+  }
+
+  function updateTimerDom() {
+    if (!timer) return;
+    const el = document.getElementById(`timer-readout-${timer.exerciseId}`);
+    if (!el) return;
+    const clock = formatClock(timer.remaining);
+    el.textContent = timer.running ? clock : `${clock} tauolla`;
+  }
+
+  function timerTick() {
+    if (!timer || !timer.running || timer.finishing) return;
+    const left = Math.max(0, Math.ceil((timer.endsAt - Date.now()) / 1000));
+    if (left !== timer.remaining) {
+      timer.remaining = left;
+      updateTimerDom();
+    }
+    if (left <= 0) finishTimer();
+  }
+
+  function startTimer(id) {
+    const ex = todayPlan().find(item => item.id === id);
+    if (!ex || ex.unit !== 's' || ex.done >= ex.sets) return;
+    stopTimer();
+    primeAudio();
+    timer = {
+      exerciseId: id,
+      setIndex: ex.done,
+      remaining: ex.reps,
+      running: true,
+      endsAt: Date.now() + ex.reps * 1000,
+      finishing: false,
+      handle: null
+    };
+    timer.handle = setInterval(timerTick, 200);
+    requestWake();
+    if (document.getElementById('page-lihas').classList.contains('active')) renderLihas();
+  }
+
+  function pauseTimer() {
+    if (!timer || !timer.running) return;
+    timer.remaining = Math.max(0, Math.ceil((timer.endsAt - Date.now()) / 1000));
+    timer.running = false;
+    timer.endsAt = null;
+    releaseWake();
+    updateTimerDom();
+  }
+
+  function resumeTimer() {
+    if (!timer || timer.running) return;
+    if (timer.remaining <= 0) { finishTimer(); return; }
+    timer.running = true;
+    timer.endsAt = Date.now() + timer.remaining * 1000;
+    requestWake();
+    updateTimerDom();
+  }
+
+  function finishTimer() {
+    if (!timer || timer.finishing) return;
+    timer.finishing = true;
+    const id = timer.exerciseId;
+    stopTimer();
+    const plan = todayPlan();
+    const ex = plan.find(item => item.id === id);
+    if (ex && ex.done < ex.sets) {
+      ex.done += 1;
+      saveToday(plan);
+    }
+    beep();
+    if (navigator.vibrate) {
+      try { navigator.vibrate([80, 40, 120]); } catch { /* ignore */ }
+    }
+    if (document.getElementById('page-lihas').classList.contains('active')) renderLihas();
+    updateLihasNotice();
+    updateBackupReminder();
+  }
+
+  function onTimerButton(id) {
+    if (timer && timer.exerciseId === id) {
+      if (timer.running) pauseTimer();
+      else resumeTimer();
+      return;
+    }
+    startTimer(id);
+  }
+
+  function cancelTimer() {
+    stopTimer();
+    if (document.getElementById('page-lihas').classList.contains('active')) renderLihas();
+  }
+
+  function openExerciseModal(id) {
+    const ex = id ? loadExercises().find(item => item.id === id) : null;
+    editingExerciseId = ex ? ex.id : null;
+    document.getElementById('exercise-modal-title').textContent = ex ? 'Muokkaa liikettä' : 'Uusi liike';
+    document.getElementById('ex-name').value = ex ? ex.name : '';
+    document.getElementById('ex-sets').value = ex ? String(ex.sets) : '3';
+    document.getElementById('ex-reps').value = ex ? String(ex.reps) : '10';
+    document.getElementById('ex-qualifier').value = ex ? (ex.qualifier || '') : '';
+    document.getElementById('ex-error').textContent = '';
+    document.getElementById('ex-delete').hidden = !ex;
+    setExerciseUnit(ex ? ex.unit : 'kpl');
+    document.getElementById('exercise-modal').classList.add('open');
+    setTimeout(() => document.getElementById('ex-name').focus(), 100);
+  }
+
+  function closeExerciseModal() {
+    document.getElementById('exercise-modal').classList.remove('open');
+    editingExerciseId = null;
+  }
+
+  function setExerciseUnit(unit) {
+    exerciseUnit = unit === 's' ? 's' : 'kpl';
+    document.getElementById('unit-kpl').classList.toggle('active', exerciseUnit === 'kpl');
+    document.getElementById('unit-s').classList.toggle('active', exerciseUnit === 's');
+    document.getElementById('ex-reps-label').textContent = exerciseUnit === 's' ? 'Sekuntia' : 'Toistot';
+    const reps = document.getElementById('ex-reps');
+    reps.max = exerciseUnit === 's' ? '3600' : '999';
+    updateExercisePreview();
+  }
+
+  function updateExercisePreview() {
+    const sets = parseInt(document.getElementById('ex-sets').value, 10);
+    const reps = parseInt(document.getElementById('ex-reps').value, 10);
+    const qualifier = document.getElementById('ex-qualifier').value.trim().replace(/^\/+/, '');
+    const preview = document.getElementById('ex-preview');
+    if (!Number.isInteger(sets) || !Number.isInteger(reps) || sets < 1 || reps < 1) {
+      preview.textContent = '';
+      return;
+    }
+    preview.textContent = `Näkyy näin: ${formatTarget({ sets, reps, unit: exerciseUnit, qualifier })}`;
+  }
+
+  function showExerciseError(message) {
+    document.getElementById('ex-error').textContent = message;
+  }
+
+  function saveExerciseModal() {
+    const name = cleanName(document.getElementById('ex-name').value, 40);
+    const sets = parseInt(document.getElementById('ex-sets').value, 10);
+    const reps = parseInt(document.getElementById('ex-reps').value, 10);
+    const qualifier = document.getElementById('ex-qualifier').value.replace(/\s+/g, ' ').trim().replace(/^\/+/, '');
+    const unit = exerciseUnit === 's' ? 's' : 'kpl';
+    if (!name) { showExerciseError('Anna liikkeelle nimi.'); return; }
+    if (!Number.isInteger(sets) || sets < 1 || sets > 20) { showExerciseError('Sarjoja pitää olla 1–20.'); return; }
+    const repsMax = unit === 's' ? 3600 : 999;
+    if (!Number.isInteger(reps) || reps < 1 || reps > repsMax) {
+      showExerciseError(unit === 's' ? 'Sekunteja pitää olla 1–3600.' : 'Toistoja pitää olla 1–999.');
+      return;
+    }
+    if (qualifier.length > 20) { showExerciseError('Tarkenne on liian pitkä.'); return; }
+    const list = loadExercises();
+    if (list.some(ex => ex.id !== editingExerciseId && ex.name.toLowerCase() === name.toLowerCase())) {
+      showExerciseError('Samanniminen liike on jo listalla.');
+      return;
+    }
+    if (editingExerciseId) {
+      const index = list.findIndex(ex => ex.id === editingExerciseId);
+      if (index < 0) { showExerciseError('Liikettä ei löydy.'); return; }
+      list[index] = { ...list[index], name, sets, reps, unit, qualifier };
+    } else {
+      list.push({ id: createExerciseId(name, list), name, sets, reps, unit, qualifier });
+    }
+    saveExercises(list);
+    closeExerciseModal();
+    persistTodayFromCatalog();
+  }
+
+  function deleteExerciseFromModal() {
+    if (!editingExerciseId) return;
+    const ex = loadExercises().find(item => item.id === editingExerciseId);
+    if (!ex) return;
+    if (!confirm(`Poistetaanko ${ex.name}? Aiempien päivien historia säilyy.`)) return;
+    saveExercises(loadExercises().filter(item => item.id !== ex.id));
+    closeExerciseModal();
+    persistTodayFromCatalog();
+  }
+
+  function weekdayCodes(days) {
+    return days.slice().sort((a, b) => ((a + 6) % 7) - ((b + 6) % 7)).map(day => WEEKDAY_CODE[day]);
+  }
+
+  function lihasToCsv() {
+    const lines = ['# liikkeet'];
+    const codes = weekdayCodes(loadDays());
+    lines.push(codes.length ? `# paivat,${codes.join(',')}` : '# paivat');
+    loadExercises().forEach(ex => {
+      lines.push('# ' + ['liike', ex.id, ex.name, ex.sets, ex.reps, ex.unit, ex.qualifier || ''].map(csvCell).join(','));
+    });
+    lines.push('paiva,liike,sarjat,toistot,yksikko,tehty');
+    const log = loadLog();
+    Object.keys(log).sort().forEach(date => {
+      log[date].exercises.forEach(ex => {
+        lines.push([date, ex.name, ex.sets, ex.reps, ex.unit, ex.done].map(csvCell).join(','));
+      });
+    });
+    return lines.join('\n') + '\n';
+  }
+
+  function commentCells(line) {
+    const body = line.trim().replace(/^#\s*/, '');
+    if (!body) return [];
+    return splitCsvLine(body, detectDelim(body)).map(cell => cell.trim());
+  }
+
+  function parseWeekdayToken(token) {
+    const value = String(token || '').trim().toLowerCase();
+    if (!value) return null;
+    if (Object.prototype.hasOwnProperty.call(CODE_TO_WEEKDAY, value)) return CODE_TO_WEEKDAY[value];
+    if (Object.prototype.hasOwnProperty.call(WEEKDAY_NAME, value)) return WEEKDAY_NAME[value];
+    if (/^[0-6]$/.test(value)) return parseInt(value, 10);
+    return null;
+  }
+
+  function normalizeUnit(raw) {
+    const value = String(raw ?? '').trim().toLowerCase();
+    if (['kpl', 'toisto', 'toistot', 'rep', 'reps'].includes(value)) return 'kpl';
+    if (['s', 'sek', 'sekunti', 'sekuntia', 'sec', 'seconds'].includes(value)) return 's';
+    return null;
+  }
+
+  function headerIndex(header, names) {
+    return header.findIndex(name => names.includes(name));
+  }
+
+  function catalogFromCells(cells, existing) {
+    const name = cleanName(String(cells[1] || ''), 40);
+    const unit = normalizeUnit(cells[4]);
+    const sets = parseBoundedInt(cells[2], 1, 20);
+    const reps = unit ? parseBoundedInt(cells[3], 1, unit === 's' ? 3600 : 999) : null;
+    if (!name || !unit || sets == null || reps == null) return null;
+    let qualifier = String(cells[5] || '').replace(/\s+/g, ' ').trim().replace(/^\/+/, '');
+    if (qualifier.length > 20) return null;
+    let id = String(cells[0] || '').trim().toLowerCase();
+    if (!/^[a-z0-9][a-z0-9-]{0,40}$/.test(id) || existing.some(ex => ex.id === id)) id = createExerciseId(name, existing);
+    return { id, name, sets, reps, unit, qualifier };
+  }
+
+  function detectCsvKind(text) {
+    const source = String(text).replace(/^\uFEFF/, '').replace(/\r\n/g, '\n').replace(/\r/g, '\n');
+    const line = source.split('\n').map(item => item.trim()).find(item => item && !item.startsWith('#'));
+    if (!line) {
+      if (/^#\s*(liike|liikkeet|paivat|päivät|viikonpaivat|viikonpäivät)\b/im.test(source)) return 'lihas';
+      return 'empty';
+    }
+    const header = splitCsvLine(line, detectDelim(line)).map(cell => cell.trim().toLowerCase());
+    const hasDate = header.some(name => ['paiva', 'päivä', 'pvm', 'date', 'day'].includes(name));
+    const hasCount = header.some(name => ['punnerrukset', 'punnerrus', 'maara', 'määrä', 'count', 'pushups', 'push-ups', 'reps'].includes(name));
+    if (hasDate && header.includes('liike') && header.includes('tehty')) return 'lihas';
+    if (hasDate && hasCount) return 'push';
+    return 'unknown';
+  }
+
+  function parseLihasCsv(text) {
+    const source = String(text).replace(/^\uFEFF/, '').replace(/\r\n/g, '\n').replace(/\r/g, '\n');
+    let days = null;
+    const catalog = [];
+    let sawCatalog = false;
+    const dataLines = [];
+    let skipped = 0;
+    source.split('\n').forEach(line => {
+      const trimmed = line.trim();
+      if (!trimmed) return;
+      if (trimmed.startsWith('#')) {
+        const cells = commentCells(trimmed);
+        const tag = (cells[0] || '').toLowerCase();
+        if (tag === 'paivat' || tag === 'päivät' || tag === 'viikonpaivat' || tag === 'viikonpäivät') {
+          const parsedDays = [];
+          cells.slice(1).forEach(token => {
+            const day = parseWeekdayToken(token);
+            if (day == null) {
+              if (token) skipped++;
+              return;
+            }
+            if (!parsedDays.includes(day)) parsedDays.push(day);
+          });
+          days = parsedDays;
+        } else if (tag === 'liikkeet') sawCatalog = true;
+        else if (tag === 'liike') {
+          sawCatalog = true;
+          const ex = catalogFromCells(cells.slice(1), catalog);
+          if (ex) catalog.push(ex);
+          else skipped++;
+        }
+        return;
+      }
+      dataLines.push(trimmed);
+    });
+
+    if (!dataLines.length && days == null && !sawCatalog) return { error: 'Tyhjä tiedosto.' };
+
+    const entries = {};
+    let duplicateRows = 0;
+    if (dataLines.length) {
+      const delim = detectDelim(dataLines[0]);
+      const header = splitCsvLine(dataLines[0], delim).map(cell => cell.trim().toLowerCase());
+      const dateIdx = headerIndex(header, ['paiva', 'päivä', 'pvm', 'date', 'day']);
+      const nameIdx = headerIndex(header, ['liike']);
+      const setsIdx = headerIndex(header, ['sarjat']);
+      const repsIdx = headerIndex(header, ['toistot']);
+      const unitIdx = headerIndex(header, ['yksikko', 'yksikkö']);
+      const doneIdx = headerIndex(header, ['tehty']);
+      if ([dateIdx, nameIdx, setsIdx, repsIdx, unitIdx, doneIdx].some(index => index < 0)) {
+        return { error: 'Otsikkoriviä ei tunnistettu. Tarvitaan sarakkeet paiva, liike, sarjat, toistot, yksikko ja tehty.' };
+      }
+      for (let i = 1; i < dataLines.length; i++) {
+        const cells = splitCsvLine(dataLines[i], delim);
+        const date = normalizeDate(cells[dateIdx]);
+        const name = cleanName(String(cells[nameIdx] || ''), 40);
+        const unit = normalizeUnit(cells[unitIdx]);
+        const sets = parseBoundedInt(cells[setsIdx], 1, 20);
+        const reps = unit ? parseBoundedInt(cells[repsIdx], 1, unit === 's' ? 3600 : 999) : null;
+        let done = parseBoundedInt(cells[doneIdx], 0, 20);
+        if (!date || !name || !unit || sets == null || reps == null || done == null) { skipped++; continue; }
+        if (done > sets) done = sets;
+        const row = { id: '', name, sets, reps, unit, qualifier: '', done };
+        if (!entries[date]) entries[date] = [];
+        const prev = entries[date].findIndex(item => item.name.toLowerCase() === name.toLowerCase());
+        if (prev >= 0) {
+          duplicateRows++;
+          if (done > entries[date][prev].done) entries[date][prev] = row;
+        } else entries[date].push(row);
+      }
+    }
+    return { days, catalog: sawCatalog ? catalog : null, entries, skipped, duplicateRows };
+  }
+
+  function applyImportedDays(days) {
+    if (days == null) return false;
+    const prev = JSON.stringify(loadDays().slice().sort((a, b) => a - b));
+    const next = JSON.stringify(days.slice().sort((a, b) => a - b));
+    if (prev === next) {
+      if (localStorage.getItem(DAYS_KEY) == null) localStorage.setItem(DAYS_KEY, next);
+      return false;
+    }
+    localStorage.setItem(DAYS_KEY, next);
+    return true;
+  }
+
+  function applyImportedCatalog(catalog) {
+    if (!catalog) return { added: 0, updated: 0, replaced: false };
+    const hadKey = localStorage.getItem(EXERCISE_KEY) != null;
+    const local = hadKey ? loadExercises() : [];
+    const untouched = Object.keys(loadLog()).length === 0 && (!hadKey || catalogIsDefault(local));
+    if (untouched) {
+      const next = catalog.map(ex => ({ ...ex }));
+      saveExercises(next);
+      const changed = next.length !== local.length || next.some((ex, index) => !local[index] || !sameExercise(ex, local[index]));
+      return { added: 0, updated: 0, replaced: changed };
+    }
+    const localById = new Map(local.map(ex => [ex.id, ex]));
+    const used = new Set();
+    const next = [];
+    let added = 0;
+    let updated = 0;
+    catalog.forEach(ex => {
+      used.add(ex.id);
+      const prev = localById.get(ex.id);
+      if (!prev) added++;
+      else if (!sameExercise(prev, ex)) updated++;
+      next.push({ ...ex });
+    });
+    local.forEach(ex => {
+      if (!used.has(ex.id)) next.push(ex);
+    });
+    saveExercises(next);
+    return { added, updated, replaced: false };
+  }
+
+  function attachImportedIds(entries) {
+    const catalog = loadExercises();
+    const result = {};
+    Object.keys(entries).forEach(date => {
+      const list = [];
+      entries[date].forEach(row => {
+        const match = catalog.find(ex => ex.name.toLowerCase() === row.name.toLowerCase());
+        list.push({
+          ...row,
+          id: match ? match.id : createExerciseId(row.name, list),
+          qualifier: match ? match.qualifier : ''
+        });
+      });
+      if (list.some(ex => ex.done > 0)) result[date] = list;
+    });
+    return result;
+  }
+
+  function mergeLihasLog(incoming) {
+    const log = loadLog();
+    let addedDays = 0, addedMoves = 0, raised = 0, same = 0, kept = 0;
+    Object.keys(incoming).forEach(date => {
+      const rows = incoming[date];
+      if (!log[date]) {
+        log[date] = { exercises: rows };
+        addedDays++;
+        return;
+      }
+      const local = log[date].exercises;
+      rows.forEach(row => {
+        const index = local.findIndex(ex => ex.name.toLowerCase() === row.name.toLowerCase());
+        if (index < 0) { local.push(row); addedMoves++; return; }
+        if (row.done > local[index].done) {
+          local[index] = { ...row, id: local[index].id || row.id, qualifier: local[index].qualifier || row.qualifier };
+          raised++;
+        } else if (row.done === local[index].done) same++;
+        else kept++;
+      });
+    });
+    saveLog(log);
+    return { addedDays, addedMoves, raised, same, kept };
+  }
+
+  function importLihasText(text) {
+    const parsed = parseLihasCsv(text);
+    if (parsed.error) { showBackupMessage(parsed.error, true); return; }
+    const daysChanged = applyImportedDays(parsed.days);
+    const catalogStats = applyImportedCatalog(parsed.catalog);
+    const incoming = attachImportedIds(parsed.entries);
+    const merged = mergeLihasLog(incoming);
+    if (loadLog()[today()]) saveToday(todayPlan());
+    if (document.getElementById('page-lihas').classList.contains('active')) renderLihas();
+    updateLihasNotice();
+    updateBackupReminder();
+    const bits = [];
+    if (merged.addedDays) bits.push(`uusia päiviä: ${merged.addedDays}`);
+    if (merged.addedMoves) bits.push(`liikkeitä lisätty päiviin: ${merged.addedMoves}`);
+    if (merged.raised) bits.push(`sarjoja nostettiin: ${merged.raised}`);
+    if (merged.same) bits.push(`ennallaan: ${merged.same}`);
+    if (merged.kept) bits.push(`puhelimen suurempi kuitta säilyi: ${merged.kept}`);
+    if (catalogStats.replaced) bits.push('liikelista tuotu');
+    if (catalogStats.added) bits.push(`uusia liikkeitä: ${catalogStats.added}`);
+    if (catalogStats.updated) bits.push(`liikkeitä päivitetty: ${catalogStats.updated}`);
+    if (daysChanged) bits.push('lihaskuntopäivät tuotu');
+    if (parsed.duplicateRows) bits.push(`tiedoston päällekkäiset rivit yhdistettiin: ${parsed.duplicateRows}`);
+    if (parsed.skipped) bits.push(`ohitettiin rivejä: ${parsed.skipped}`);
+    if (!bits.length) bits.push('Ei muutoksia');
+    showBackupMessage(bits.join(', ') + '.');
+  }
+
+  function markLihasBackupDone() {
+    localStorage.setItem(LIHAS_BACKUP_KEY, new Date().toISOString());
+    sessionStorage.removeItem(REMINDER_DISMISS_KEY);
+    updateBackupReminder();
+    renderBackupStatus();
+  }
+
+  async function shareLihasBackup() {
+    const csv = lihasToCsv();
+    const file = shareableFile(csv, LIHAS_CSV_NAME);
+    if (!file) { downloadLihasBackup(csv); return; }
+    try {
+      await navigator.share({ files: [file] });
+    } catch (err) {
+      if (err && err.name === 'AbortError') return;
+      showBackupMessage('Jako ei onnistunut. Käytä painiketta Lataa lihaskunto.csv.', true);
+      return;
+    }
+    markLihasBackupDone();
+    showBackupMessage('Jaettu. Tallenna tiedosto Dropboxiin: kansio Terveys, nimi lihaskunto.csv, korvaa vanha.');
+  }
+
+  function downloadLihasBackup(csv) {
+    const body = typeof csv === 'string' ? csv : lihasToCsv();
+    const blob = new Blob([body], { type: 'text/csv;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = LIHAS_CSV_NAME;
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 2500);
+    markLihasBackupDone();
+    showBackupMessage('Tiedosto lihaskunto.csv on ladattu. Siirrä se Dropbox-kansioon Terveys ja korvaa vanha tiedosto.');
+  }
+
   // ─── SERVICE WORKER ───────────────────────────────────────────────────
   if ('serviceWorker' in navigator) {
     const hadController = !!navigator.serviceWorker.controller;
@@ -1674,10 +2994,24 @@
   document.getElementById('edit-modal').addEventListener('click', function(e) {
     if (e.target === this) closeModal();
   });
+  document.getElementById('exercise-modal').addEventListener('click', function(e) {
+    if (e.target === this) closeExerciseModal();
+  });
+  document.addEventListener('visibilitychange', function() {
+    if (document.visibilityState !== 'visible' || !timer || !timer.running) return;
+    const left = Math.max(0, Math.ceil((timer.endsAt - Date.now()) / 1000));
+    timer.remaining = left;
+    if (left <= 0) finishTimer();
+    else {
+      requestWake();
+      updateTimerDom();
+    }
+  });
   applyGoalToInputs();
   renderStats();
   renderBackupStatus();
   updateBackupReminder();
+  updateLihasNotice();
 </script>
 </body>
 </html>

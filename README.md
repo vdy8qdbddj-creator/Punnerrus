@@ -1,6 +1,6 @@
 # Punnerruslaskin 💪
 
-PWA-sovellus päivittäisten punnerrusten seurantaan. Käyttöliittymä on suomeksi.
+PWA-sovellus päivittäisten punnerrusten ja lihaskunnon seurantaan. Käyttöliittymä on suomeksi.
 
 ## Ominaisuudet
 
@@ -10,8 +10,9 @@ PWA-sovellus päivittäisten punnerrusten seurantaan. Käyttöliittymä on suome
 - 📱 Toimii offline (PWA)
 - 💾 Merkinnät tallennetaan puhelimeen (`localStorage`, avain `punnerrus_data`)
 - 📤 Varmuuskopio tiedostoon `punnerrukset.csv` ja tuonti takaisin ilman duplikaatteja
+- 🏋️ Lihaskunto-osio: oma liikelista, päivän kuittaus, ajastin aikaliikkeille ja muistutus valittuina viikonpäivinä
 
-Puhelimessa oleva tieto on edelleen muotoa `{ "VVVV-KK-PP": määrä }`. Vanhat merkinnät säilyvät. Kelvoton avain tai määrä ohitetaan, ja merkkijonona tallennettu luku (esim. `"20"`) muutetaan kokonaisluvuksi.
+Puhelimessa oleva punnerrustieto on edelleen muotoa `{ "VVVV-KK-PP": määrä }`. Vanhat merkinnät säilyvät. Kelvoton avain tai määrä ohitetaan, ja merkkijonona tallennettu luku (esim. `"20"`) muutetaan kokonaisluvuksi. Lihaskunto käyttää eri avaimia (`lihaskunto_exercises`, `lihaskunto_log`, `lihaskunto_days`) eikä muuta punnerrushistoriaa.
 
 ## Asennus iPhoneen / iPadiin
 
@@ -22,7 +23,7 @@ Puhelimessa oleva tieto on edelleen muotoa `{ "VVVV-KK-PP": määrä }`. Vanhat 
 
 Kotinäytön kuvake tulee tiedostosta `icons/apple-touch-icon.png`.
 
-Jos sovellus on jo kotinäytöllä, avaa se kerran verkossa päivityksen jälkeen. Palvelintyöntekijän välimuisti on `punnerrus-v3`, joten uusi versio korvaa vanhan.
+Jos sovellus on jo kotinäytöllä, avaa se kerran verkossa päivityksen jälkeen. Palvelintyöntekijän välimuisti on `punnerrus-v4`, joten uusi versio korvaa vanhan.
 
 ## Varmuuskopio iPhonessa
 
@@ -44,11 +45,19 @@ Dropbox-polku, jota terveysbotti lukee:
 
 Jos jako ei tarjoa tiedostoa, käytä **Lataa punnerrukset.csv** ja siirrä ladattu tiedosto samaan kansioon.
 
+Lihaskunto viedään samaan kansioon eri tiedostona. Paina **Jaa lihaskunto** (tai **Lataa lihaskunto.csv**) ja tallenna nimellä `lihaskunto.csv`. Se ei korvaa eikä muuta `punnerrukset.csv`-tiedostoa.
+
+```text
+/Terveys/lihaskunto.csv
+```
+
 Sovellus muistuttaa tilastojen yläreunassa, jos merkintöjä on eikä varmuuskopiota ole tehty 7 päivään. **Myöhemmin** piilottaa muistutuksen siksi aikaa, kun sovellus pidetään auki.
 
 ### Tuonti
 
-**Varmuus → Tuo tiedosto** lukee CSV:n ja yhdistää sen puhelimen merkintöihin:
+**Varmuus → Tuo tiedosto** tunnistaa tiedoston otsikosta. `punnerrukset.csv` päivittää vain punnerrukset, `lihaskunto.csv` vain lihaskunnon.
+
+Punnerrustiedosto yhdistetään puhelimen merkintöihin näin:
 
 - uusi päivä lisätään
 - sama päivä ja sama määrä jätetään ennalleen (ei duplikaattia)
@@ -88,13 +97,105 @@ paiva,punnerrukset
 2026-01-05,25
 ```
 
-Tuonti on vienoa väljempi, jotta käsin korjattu tiedosto ei hylkää koko historiaa. Vienti ei käytä näitä muunnelmia.
+Tuonti on vientiä väljempi, jotta käsin korjattu tiedosto ei hylkää koko historiaa. Vienti ei käytä näitä muunnelmia.
 
 - Erotin saa olla puolipiste, jos otsikkorivillä on enemmän puolipisteitä kuin pilkkuja.
 - Päiväsarakkeen otsikoksi kelpaa `paiva`, `päivä`, `pvm`, `date` tai `day`.
 - Määrä-sarakkeen otsikoksi kelpaa `punnerrukset`, `punnerrus`, `maara`, `määrä`, `count`, `pushups`, `push-ups` tai `reps`.
 - Päivämäärä saa olla myös `P.K.VVVV` tai `PP.KK.VVVV` (esimerkiksi `3.1.2026`).
 - UTF-8-BOM otsikon edessä ohitetaan.
+
+## Lihaskunto
+
+Alareunan **Lihaskunto** on päivän kuittauslista. Oletusliikkeet:
+
+| Liike | Tavoite | Yksikkö |
+| --- | --- | --- |
+| Kyykky | 3 × 15 | toistot |
+| Askelkyykky | 3 × 10/jalka | toistot, tarkenne `jalka` |
+| Lantionnosto | 3 × 15 | toistot |
+| Lankku | 3 × 30 s | sekunnit |
+
+Liikkeitä voi lisätä, nimetä uudelleen, poistaa ja niille voi asettaa sarjat sekä toistot tai sekunnit. Aikaliikkeessä **▶**-painike käynnistää lähtölaskennan. Ajan loppuessa sarja kuitataan. Sarjan voi kuitata myös ilman ajastinta.
+
+Liike on tehty, kun sen kaikki sarjat on kuitattu. Yläreuna näyttää esimerkiksi `1/4` ja tekstin `liikettä tehty`. Aiemmat päivät listataan saman näkymän alaosassa.
+
+Lihaskuntopäivät ovat oletuksena tiistai ja perjantai. Jos kuluva päivä on valittu ja kaikki liikkeet eivät ole vielä tehtyjä, Tilastot-sivun yläreunassa on muistutus. Muistutus on sovelluksen sisällä. Push-ilmoituksia ei lähetetä.
+
+Puhelimen liikelista on taulukko avaimessa `lihaskunto_exercises`. Päiväkirja on avaimessa `lihaskunto_log`:
+
+```json
+{
+  "2026-11-27": {
+    "exercises": [
+      { "id": "kyykky", "name": "Kyykky", "sets": 3, "reps": 15, "unit": "kpl", "qualifier": "", "done": 3 }
+    ]
+  }
+}
+```
+
+`unit` on `kpl` (toistot) tai `s` (sekunnit). `done` on kuitattujen sarjojen määrä. Päivää ei tallenneta, jos yhtään sarjaa ei ole kuitattu. Viikonpäivät ovat avaimessa `lihaskunto_days` numeroina 0–6 (0 = sunnuntai). Jos avainta ei ole, käytössä ovat tiistai ja perjantai.
+
+## lihaskunto.csv
+
+Tämä on eri tiedosto kuin `punnerrukset.csv`. Sitä ei kirjoiteta punnerrustiedoston sekaan, jotta vanha otsikko `paiva,punnerrukset` ja sen rivit säilyvät ennallaan.
+
+| Asia | Arvo |
+| --- | --- |
+| Tiedostonimi | `lihaskunto.csv` |
+| Dropbox-polku | `/Terveys/lihaskunto.csv` |
+| Merkistö | UTF-8, ei BOM-tavua |
+| Rivinvaihto | `\n` (tuonti hyväksyy myös `\r\n`) |
+| Erotin | pilkku `,` |
+| Otsikko | `paiva,liike,sarjat,toistot,yksikko,tehty` |
+| Rivimäärä | yksi rivi per liike per päivä |
+
+`#`-rivit eivät ole kuittauksia. Vienti kirjoittaa ne aina, jotta liikelista ja viikonpäivät palautuvat tuonnissa.
+
+| Kommentti | Merkitys |
+| --- | --- |
+| `# liikkeet` | Liikelista on mukana tiedostossa. Jos yhtään `# liike`-riviä ei ole, lista on tyhjä. |
+| `# paivat,ti,pe` | Lihaskuntopäivät. Koodit: `ma`, `ti`, `ke`, `to`, `pe`, `la`, `su`. `# paivat` ilman koodeja tarkoittaa, ettei yhtään päivää ole valittu. |
+| `# liike,tunnus,nimi,sarjat,toistot,yksikko,tarkenne` | Yksi liike listan järjestyksessä. `yksikko` on `kpl` tai `s`. Tyhjä tarkenne päättyy pilkkuun. |
+
+| Sarake | Esimerkki | Merkitys |
+| --- | --- | --- |
+| `paiva` | `2026-11-27` | Paikallinen kalenteripäivä, `VVVV-KK-PP`. |
+| `liike` | `Kyykky` | Liikkeen nimi sinä päivänä. |
+| `sarjat` | `3` | Sarjojen määrä, kokonaisluku 1–20. |
+| `toistot` | `15` | Toistot sarjaa kohti, tai sekunnit jos yksikkö on `s`. Toistoilla 1–999, sekunneilla 1–3600. |
+| `yksikko` | `kpl` | `kpl` = toistot, `s` = sekunnit. |
+| `tehty` | `3` | Kuitatut sarjat, kokonaisluku 0–`sarjat`. Liike on tehty, kun `tehty` on yhtä suuri kuin `sarjat`. |
+
+- Päivät ovat nousevassa järjestyksessä. Saman päivän liikkeet ovat silloisen listan järjestyksessä.
+- Päivä kirjoitetaan vain, jos vähintään yksi sarja on kuitattu. Sen päivän muutkin liikkeet kirjoitetaan, myös `tehty`-arvolla 0.
+- Jos nimi tai tarkenne sisältää pilkun, lainausmerkin tai rivinvaihdon, kenttä laitetaan lainausmerkkeihin ja lainausmerkki kahdentuu (`"Kyykky, syvä"`).
+- Vienti ei lisää BOM-tavua.
+
+```csv
+# liikkeet
+# paivat,ti,pe
+# liike,kyykky,Kyykky,3,15,kpl,
+# liike,askelkyykky,Askelkyykky,3,10,kpl,jalka
+# liike,lantionnosto,Lantionnosto,3,15,kpl,
+# liike,lankku,Lankku,3,30,s,
+paiva,liike,sarjat,toistot,yksikko,tehty
+2026-11-27,Kyykky,3,15,kpl,3
+2026-11-27,Askelkyykky,3,10,kpl,3
+2026-11-27,Lantionnosto,3,15,kpl,1
+2026-11-27,Lankku,3,30,s,0
+```
+
+Tuonti yhdistää tiedoston puhelimen lihaskuntoon eikä koske punnerruksiin:
+
+- uusi päivä lisätään
+- sama päivä ja sama liike: suurempi `tehty` jää voimaan, pienempi ei korvaa puhelimen kuittausta
+- puhelimen päiviä tai liikkeitä ei poisteta, vaikka niitä ei olisi tiedostossa
+- jos puhelimessa ei ole vielä omia kuittauksia ja liikelista on yhä oletus, tiedoston liikelista korvaa oletuksen
+- `# paivat` korvaa valitut viikonpäivät, jos rivi on mukana
+- kelvoton rivi ohitetaan
+
+Tuonti hyväksyy otsikossa myös `päivä` ja `yksikkö`, sekä yksikön kirjoitusasut `toistot` ja `sekuntia`. Vienti käyttää aina `paiva`, `yksikko`, `kpl` ja `s`.
 
 ## GitHub Pages -julkaisu
 
